@@ -79,6 +79,7 @@ mvn release:clean
 
 Preparation phase for release when it checks staging area (if exists no modified files)
 Checks last version from maven-metadata.xml on jFrog to ensure that we are now on correct version (consistency check)
+Test all test classes eg. h2 tests in case for spring boot
 Create release version from snapshot ie. modify version in project pom.xml from 1.1.42-SNAPSHOT to 1.1.42
 Create tag as release version ie. 1.1.42
 Create another development version (snapshot) ie. modify version in project pom.xml from 1.1.42 to 1.1.43-SNAPSHOT
