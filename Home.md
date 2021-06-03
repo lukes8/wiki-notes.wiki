@@ -101,6 +101,11 @@ Deploy/Push the jars or ears to jFrog specified on passed settings.xml, we might
 mvn release:perform -s /path/explicit-settings.xml
 ```
 
+Maven cmd used to point to a specific settings file in order to override the default settings.xml 
+```
+mvn clean install -s YourOwnSettings.xml 
+```
+
 
 IntelliJ IDEA Tips & Tricks
 ---- 
