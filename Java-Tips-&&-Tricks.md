@@ -19,3 +19,11 @@ System.out.println(citiesCommaSeparated);
 numbers.stream().filter(i -> Collections.frequency(numbers, i) >1)
                 .collect(Collectors.toSet()).forEach(System.out::println);
 ```
+
+## How to find first element that matches criteria
+```
+Person p = persons
+    .filter(o -> o.getName().equals("Luke"))
+    .findFirst()
+    .orElse(null);
+```
