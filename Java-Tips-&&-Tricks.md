@@ -13,3 +13,9 @@ List<String> cities = Arrays.asList("Milan",
 String citiesCommaSeparated = String.join(",", cities);
 System.out.println(citiesCommaSeparated);
 ```
+
+## How to find duplicate elements
+```
+numbers.stream().filter(i -> Collections.frequency(numbers, i) >1)
+                .collect(Collectors.toSet()).forEach(System.out::println);
+```
