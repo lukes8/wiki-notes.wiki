@@ -17,6 +17,8 @@ git config -l    //list config as shortcut
 git config -e    //open config in default editor
 
 git config --get user.name && git config --get user.email
+
+git config --global user.email <youremail> && git config --global user.name <yourname>
 ```
 
 ***
