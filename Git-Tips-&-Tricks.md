@@ -1,12 +1,26 @@
+## Git log
 Display last 5 commit messages
+```
+git log -n 5 --author=Salvador
 
-`git log -n 5 --author=Salvador`
+git log --oneline -n 5 --author=Salvador
+```
 
-`git log --oneline -n 5 --author=Salvador`
+## Git config
+```
+git config --list
 
+git config --list 
+
+git config -l    //list config as shortcut
+
+git config -e    //open config in default editor
+
+git config --get user.name && git config --get user.email
+```
 
 ***
-
+## How to get the git commit count
 https://stackoverflow.com/questions/677436/how-do-i-get-the-git-commit-count
 
 `git shortlog`
