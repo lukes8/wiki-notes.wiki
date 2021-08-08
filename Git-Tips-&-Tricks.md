@@ -49,3 +49,9 @@ You need to move that folder away and try to remove it manually from .git/rebase
 Sometimes you need to kill process with Vim or Vin editor because of process stucked. Then the deletion should work.
 
 ```
+
+How do I create a new branch from a remote branch?
+To take a remote branch as the basis for your new local branch, you can use the "--track" option:
+$ git branch --track <new-branch> origin/<base-branch>
+
+git push origin local_branch:remote_branch
