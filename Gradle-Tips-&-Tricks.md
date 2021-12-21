@@ -13,3 +13,22 @@ Additionally, if you want to check if something is compile vs. testCompile depen
 ./gradlew :app:dependencyInsight --configuration compile --dependency <name>
 ./gradlew :app:dependencyInsight --configuration testCompile --dependency <name>
 ```
+
+**Hint**
+Really powerful tool. You dont need to rebuild your whole project to check if some jars are there or missing.
+You just can use it when you need to check eg. if some libraries were really excluded. The typical example is when we need to use logback and exclude log4j library from spring-boot-starter-web. 
+
+
+To exclude log4j from spring-boot-starter-web artifact you need use this command in configurations section in build.gradle file
+```
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+        implementation "ch.qos.logback:logback-classic:$versions.logback"
+}
+
+configurations {
+	all {
+		exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+	}
+}
+```
