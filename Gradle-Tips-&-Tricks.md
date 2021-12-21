@@ -32,3 +32,6 @@ configurations {
 	}
 }
 ```
+
+#### How to check all libraries in spring boot project
+this list of libraries can be kept in BOOT-INF/lib folder in your JAR app.
