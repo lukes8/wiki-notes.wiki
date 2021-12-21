@@ -27,3 +27,8 @@ Person p = persons
     .findFirst()
     .orElse(null);
 ```
+
+## Log4j vs Logback vs SL4J
+SLF4J is basically known as abstract layer or facade or interface API that is used for particular implementation logging library such as log4j or logback. So this is only API interface, not full implementation.
+Logback supports SLF4J directly that is more convenient for developers to use it.
+Meanwhile log4j do not support SLF4J directly and so we need to use own log4j classess such as Logger.getLogger(your_class) method to use the log4j in class. There is some supports for SLF4J  but not so smooth and easy as lopgback
