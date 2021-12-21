@@ -1,6 +1,6 @@
 Gradle Useful Commands
 ---- 
-To select tree of all dependencies for particular app. with gradle wrapper
+#### To select tree of all dependencies for particular app. with gradle wrapper
 ```
 with gradle wrapper:
 gradlew app-module:dependencies > app-report.txt 2>&1
@@ -19,7 +19,7 @@ Really powerful tool. You dont need to rebuild your whole project to check if so
 You just can use it when you need to check eg. if some libraries were really excluded. The typical example is when we need to use logback and exclude log4j library from spring-boot-starter-web. 
 
 
-To exclude log4j from spring-boot-starter-web artifact you need use this command in configurations section in build.gradle file
+#### To exclude log4j from spring-boot-starter-web artifact you need use this command in configurations section in build.gradle file
 ```
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-web'
