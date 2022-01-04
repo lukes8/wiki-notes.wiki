@@ -84,3 +84,8 @@ Provided means that you need the JAR for compiling, but at run time there is alr
 
 For a web app, if the app server already provides the JAR (or its functionality), then use "provided" otherwise use "compile".
 [ref](http://www.coderanch.com/t/502091/tools/difference-maven-compile-scope)
+
+### To select list of dependencies as tree for particular artifact
+```
+mvn dependency:tree
+```
