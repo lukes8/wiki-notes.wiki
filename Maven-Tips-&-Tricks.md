@@ -87,5 +87,5 @@ For a web app, if the app server already provides the JAR (or its functionality)
 
 ### To select list of dependencies as tree for particular artifact
 ```
-mvn dependency:tree
+mvn dependency:tree | findstr /in log4j
 ```
