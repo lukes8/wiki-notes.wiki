@@ -89,3 +89,22 @@ For a web app, if the app server already provides the JAR (or its functionality)
 ```
 mvn dependency:tree | findstr /in log4j
 ```
+
+### How to change version in nested library/jar/dependency
+Let's say we have common-package.jar used in our project pom as dependency
+In the pom.xml of common-package.jar is used version of some eg. jdbc.version v1.1
+But we want to use older version of jdbc eg. v1.0.
+We can make it via parent pom.xml of our project app in properties section
+With this we will use the different version of jdbc in nested jar.
+```
+POM.xml of project app, just example for image
+<properties>
+...
+<jdbc.version>v1.0<jdbc.version> //but in default is used v1.1
+</properties>
+dependencies section
+<dependency>
+...
+<artifactId>common-package<artifactId>
+</dependency>
+```
