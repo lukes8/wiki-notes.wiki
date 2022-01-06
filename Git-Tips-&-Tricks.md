@@ -83,5 +83,4 @@ From git-repository
 $ git log --oneline --graph
 
 ```
-
-### How to l
+Tip: it can be useful when you need to checkout on specific version of app - tag is usually used for version tagging eg. when new version v1.1 is released then the new tag is also created in git as v1.1. With this you have great way how to check your current version (bitbucket, github, etc.)
