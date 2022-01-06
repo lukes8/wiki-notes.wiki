@@ -37,3 +37,19 @@ Meanwhile log4j do not support SLF4J directly and so we need to use own log4j cl
 
 SLF4J is very useful because we dont need to know how the particular logging library is used and what all we need to change.
 We can decide to use log4j in one time and later we can decide to use logback without any hard coding because these libraries is supporting SLF4J. In the other words, these libraries is implementing the SLF4J interface API and thats the reason we are more abstract/transparent and happy.
+
+
+### How to decompile jar package to list all java files
+Locate the file in ${IntelliJ_INSTALL_DIR}\plugins\java-decompiler\lib\java-decompiler.jar (example: C:\Program Files\JetBrains\IntelliJ IDEA 2018\plugins\java-decompiler\lib).
+
+Copy it somewhere and rename to fernflower.jar (optional).
+This JAR is not executable, so we can't run it using java -jar. However something like this works:
+```
+java -cp fernflower.jar org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler [<source>]+ <destination>
+org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler is the class that contains the main method to run the decompiler.
+```
+Example:
+```
+mkdir output_src
+java -cp fernflower.jar org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler -hdc=0 -dgs=1 -rsy=1 -lit=1 ./input.jar ./output_src
+```
