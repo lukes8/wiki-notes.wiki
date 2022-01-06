@@ -4,6 +4,16 @@ Display last 5 commit messages
 git log -n 5 --author=Salvador
 
 git log --oneline -n 5 --author=Salvador
+
+```
+
+### Git log, display git logs in graph format - you can see tree of commits, useful
+```
+$ git log --oneline --graph
+
+* 53a7dcf (HEAD -> v1.0-branch, tag: v1.0) Version 1.0 commit
+* 0a9e448 added files
+* bd6903f (release) first commit
 ```
 
 ## Git config
@@ -55,3 +65,23 @@ To take a remote branch as the basis for your new local branch, you can use the 
 $ git branch --track <new-branch> origin/<base-branch>
 
 git push origin local_branch:remote_branch
+
+
+### How to checkout on specific tag as new branch
+```
+$ git checkout tags/v1.0 -b v1.0-branch
+
+Switched to a new branch 'v1.0-branch'
+
+$ git fetch --all --tags
+
+Fetching origin
+From git-repository
+   98a14be..7a9ad7f  master     -> origin/master
+ * [new tag]         v1.0       -> v1.0
+
+$ git log --oneline --graph
+
+```
+
+### How to l
