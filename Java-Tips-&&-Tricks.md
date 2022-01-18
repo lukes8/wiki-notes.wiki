@@ -39,6 +39,18 @@ SLF4J is very useful because we dont need to know how the particular logging lib
 We can decide to use log4j in one time and later we can decide to use logback without any hard coding because these libraries is supporting SLF4J. In the other words, these libraries is implementing the SLF4J interface API and thats the reason we are more abstract/transparent and happy.
 
 
+Basically we could have these dependencies (keep in mind these are old versions, slf4j is now using different dependencies for newer version):
+```
+<dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-log4j12</artifactId>
+</dependency>
+and
+slf4j-api
+
+The second one is just abstract class and the first one is the particular implementation via log4j library
+```
+
 ### How to decompile jar package to list all java files
 Locate the file in ${IntelliJ_INSTALL_DIR}\plugins\java-decompiler\lib\java-decompiler.jar (example: C:\Program Files\JetBrains\IntelliJ IDEA 2018\plugins\java-decompiler\lib).
 
