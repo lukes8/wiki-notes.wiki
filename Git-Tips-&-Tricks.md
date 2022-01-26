@@ -84,3 +84,15 @@ $ git log --oneline --graph
 
 ```
 Tip: it can be useful when you need to checkout on specific version of app - tag is usually used for version tagging eg. when new version v1.1 is released then the new tag is also created in git as v1.1. With this you have great way how to check your current version (bitbucket, github, etc.)
+
+
+### Bitbucket codereviews
+If you need to provide code review for some SDLC control you can use the bitbucket.
+There is the option Code review when you get to Branches.
+Trusted base line: this is meant as old commit from previous release ie. from tag 1.1
+Current base line: this is meant as current snapshot commit ie. next iteration phase for development from tag 1.2-snapshot
+
+**Hint: typical problematic use case**
+You can use also tags for simple usage. However you can encounter that some of commits were not properly approved by pull requests and so the code review can passed with FAILED status. In this case you have two options:
+- you can use trusted base line as some different commit. In best case after the problematic commit you used before
+- you can create new branch from problematic commit and then merge your master branch into this branch via pull req. With this approach the code review should be now passed
