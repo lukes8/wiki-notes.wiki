@@ -85,7 +85,7 @@ Provided means that you need the JAR for compiling, but at run time there is alr
 For a web app, if the app server already provides the JAR (or its functionality), then use "provided" otherwise use "compile".
 [ref](http://www.coderanch.com/t/502091/tools/difference-maven-compile-scope)
 
-### To select list of dependencies as tree for particular artifact
+### To select list of dependencies as tree for particular artifact (via WIN command line)
 ```
 mvn dependency:tree | findstr /in log4j
 ```
@@ -106,5 +106,16 @@ dependencies section
 <dependency>
 ...
 <artifactId>common-package<artifactId>
+</dependency>
+```
+
+### How to use package directly from absolute path, not from maven repo
+Sometimes you cannot get some artifakt/package from remote repository eg. jFrog. You can use this manual approach
+```
+<dependency>
+<groupId>com.some-project</groupId>
+<artifactId>some-artifact</artifactId>
+<scope>system</scope>
+<systemPath>${project.basedir}/your_configs/your_jars/your_package.jar</systemPath>
 </dependency>
 ```
