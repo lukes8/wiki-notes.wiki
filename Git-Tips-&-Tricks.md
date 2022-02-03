@@ -104,8 +104,12 @@ You can use also tags for simple usage. However you can encounter that some of c
 If you have some commit in past that is needed to be fixed or reverted, you can use this cmd
 ```
 $ revert 'YOUR_COMMIT_ID'
+```
+
 
 #### A git revert commit really good example
+
+```
 $ touch alpha.html
 $ git add . && git commit -m "1st git commit: 1 file"
 
