@@ -146,3 +146,37 @@ alpha.html  beta.html  delta.html  edison.html
 
 Resource: https://www.theserverside.com/tutorial/How-to-git-revert-a-commit-A-simple-undo-changes-example
 ```
+
+### How to change commit author for one specific commit
+We can use rebase option for this purpose. The rebase is great tool that we can use when we need to change some commits in past eg. add some files, change author name, change commit message, or whatever.
+```
+Shortly 
+git rebase -i <earliercommit>
+you will be redirected to rebase settings via Vim or Nano editor. 
+you can use edit for commits you want to change insteand of pick
+save your file in Vim via :wq
+git commit --amend --author="Author Name <email@address.com>"
+git rebase --continue
+```
+
+#### Really good example for use case
+```
+git rebase -i <earliercommit>
+
+For example, if your commit history is A-B-C-D-E-F with F as HEAD, and you want to change the author of C and D, then you would...
+
+Specify git rebase -i B (here is an example of what you will see after executing the git rebase -i B command)
+if you need to edit A, use git rebase -i --root
+Change the lines for both C and D from pick to edit
+Exit the editor (for vim, this would be pressing Esc and then typing :wq).
+Once the rebase started, it would first pause at C
+You would git commit --amend --author="Author Name <email@address.com>"
+Then git rebase --continue
+It would pause again at D
+Then you would git commit --amend --author="Author Name <email@address.com>" again
+git rebase --continue
+The rebase would complete.
+Use git push -f to update your origin with the updated commits.
+
+Resource: https://stackoverflow.com/questions/3042437/how-to-change-the-commit-author-for-one-specific-commit
+```
