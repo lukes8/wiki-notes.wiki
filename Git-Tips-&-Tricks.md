@@ -99,3 +99,46 @@ You can use also tags for simple usage. However you can encounter that some of c
 - you can use trusted base line as some different commit. In best case after the problematic commit you used before
 - you can create new branch from problematic commit and then merge your master branch into this branch via pull req. With this approach the code review should be now passed
 ```
+
+### How to revert commit
+If you have some commit in past that is needed to be fixed or reverted, you can use this cmd
+```
+$ revert 'YOUR_COMMIT_ID'
+
+#### A git revert commit really good example
+$ touch alpha.html
+$ git add . && git commit -m "1st git commit: 1 file"
+
+$ touch beta.html
+$ git add . && git commit -m "2nd git commit: 2 files"
+
+$ touch charlie.html
+$ git add . && git commit -m "3rd git commit: 3 files"
+
+$ touch delta.html
+$ git add . && git commit -m "4th git commit: 4 files"
+
+$ touch edison.html
+$ git add . && git commit -m "5th git commit: 5 files"
+
+A call to the git reflog command will show us our current commit history:
+
+$ git reflog
+(HEAD -> master)
+d846aa8 HEAD@{0}: commit: 5th git commit: 5 files
+0c59891 HEAD@{1}: commit: 4th git commit: 4 files
+4945db2 HEAD@{2}: commit: 3rd git commit: 3 files
+defc4eb HEAD@{3}: commit: 2nd git commit: 2 files
+2938ee3 HEAD@{4}: commit: 1st git commit: 1 file
+
+We want to revert the 3rd git commit with charlie file 
+$ git revert 4945db2
+
+The git revert command will undo only the changes associated with a specific commit. In this git revert example, the third commit added the charlie.html file. When we revert said Git commit, the only file removed from our repository is charlie.html.
+
+$ ls
+alpha.html  beta.html  delta.html  edison.html
+
+
+Resource: https://www.theserverside.com/tutorial/How-to-git-revert-a-commit-A-simple-undo-changes-example
+```
