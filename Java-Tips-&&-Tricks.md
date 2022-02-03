@@ -65,3 +65,6 @@ Example:
 mkdir output_src
 java -cp fernflower.jar org.jetbrains.java.decompiler.main.decompiler.ConsoleDecompiler -hdc=0 -dgs=1 -rsy=1 -lit=1 ./input.jar ./output_src
 ```
+
+#### Tip
+You can also use IDEA IDE if you need quickly to check some .class file. IDEA has own built-in decompiler.
