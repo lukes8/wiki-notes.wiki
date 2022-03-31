@@ -68,3 +68,9 @@ java -cp fernflower.jar org.jetbrains.java.decompiler.main.decompiler.ConsoleDec
 
 #### Tip
 You can also use IDEA IDE if you need quickly to check some .class file. IDEA has own built-in decompiler.
+
+
+#### Oracle session, JPA, hibernate, org.hibernate.AssertionFailure: possible non-threadsafe access to the session
+This is caused because there is some 'tidy' session (we have locked Oracle session) and there is option that anybody has changed the data directly on database. You need to clean cache of your browser + close the browser + cancel the remote debug if you have enabled.
+Then new session should be opened and you could be able eg. delete some rows from database or fetch proper data.
+
