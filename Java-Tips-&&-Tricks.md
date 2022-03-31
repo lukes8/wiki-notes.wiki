@@ -70,7 +70,28 @@ java -cp fernflower.jar org.jetbrains.java.decompiler.main.decompiler.ConsoleDec
 You can also use IDEA IDE if you need quickly to check some .class file. IDEA has own built-in decompiler.
 
 
-#### Oracle session, JPA, hibernate, org.hibernate.AssertionFailure: possible non-threadsafe access to the session
+## Oracle session, JPA, hibernate, org.hibernate.AssertionFailure: 
+```
+possible non-threadsafe access to the session
+```
 This is caused because there is some 'tidy' session (we have locked Oracle session) and there is option that anybody has changed the data directly on database. You need to clean cache of your browser + close the browser + cancel the remote debug if you have enabled.
 Then new session should be opened and you could be able eg. delete some rows from database or fetch proper data.
 
+
+#### Warning: 
+When you use **remote debug there is probably** some mess in the session.
+
+You can notice that if you want to debug deletion of some child table row then some violation can occur. This is unexpectable behaviour but exist.
+Let's have for eg. two tables -  parent table A, child table B.
+When we want to delete some row from B then it might cause such oracle error:
+```
+could not execute batch; SQL /* delete tableA where conditions; constraint R_CONSTRAINT_TABLE_A */
+```
+the constraint is basically foreign key on table B that references to table A primary key.
+
+Finally, when transaction is closed with failure, you might see such oracle error on your frontend or final message:
+```
+transaction silently rolled back because it has been marked as rollback-only
+```
+#### Tip: 
+Dont play with remote debug when checking some transaction operation between spring-boot app and database Oracle.
