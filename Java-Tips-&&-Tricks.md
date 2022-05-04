@@ -101,3 +101,20 @@ Dont play with remote debug when checking some transaction operation between spr
 
 Resource: https://howtodoinjava.com/jaxb/xmlelementwrapper-annotation/
 , https://en.wikipedia.org/wiki/Jakarta_XML_Binding
+
+```
+@XmlRootElement(name = "employee")
+@XmlAccessorType(XmlAccessType.FIELD)
+public class Employee implements Serializable {
+ 
+  private static final long serialVersionUID = 1L;
+ 
+  @XmlElementWrapper(name="hobbies")
+  @XmlElement(name="hobby")
+  private List<String> hobbies;
+ 
+  private Integer id;
+  private String firstName;
+  private String lastName;
+}
+```
