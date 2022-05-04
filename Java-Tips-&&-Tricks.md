@@ -95,3 +95,9 @@ transaction silently rolled back because it has been marked as rollback-only
 ```
 #### Tip: 
 Dont play with remote debug when checking some transaction operation between spring-boot app and database Oracle.
+
+## JAXB for XML mapping from Java classes
+ JAXB(Java Architecture for XML Binding) allows Java developers to map Java classes to XML representations. JAXB provides two main features: the ability to marshal Java objects into XML and the inverse,
+
+Resource: https://howtodoinjava.com/jaxb/xmlelementwrapper-annotation/
+, https://en.wikipedia.org/wiki/Jakarta_XML_Binding
