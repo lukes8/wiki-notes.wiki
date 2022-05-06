@@ -16,6 +16,7 @@ order by table_name, constraint_name
 
 ### Different between CallableStatement and PreparedStatement
 CallableStatement interface is used to call the stored procedures and functions. 
+PreparedStatement interface is used to call any DML database operation ie. insert, select, delete, etc.
 PreparedStatement example
 ```
         // Connection to your database
