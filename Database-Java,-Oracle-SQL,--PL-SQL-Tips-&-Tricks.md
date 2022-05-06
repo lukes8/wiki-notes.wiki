@@ -1,0 +1,65 @@
+### How to Find All References to an Oracle Table 
+```
+select table_name, constraint_name, status, owner
+from all_constraints
+where r_owner = :r_owner
+and constraint_type = 'R'
+and r_constraint_name in
+ (
+   select constraint_name from all_constraints
+   where constraint_type in ('P', 'U')
+   and table_name = :r_table_name
+   and owner = :r_owner
+ )
+order by table_name, constraint_name
+```
+
+### Different between CallableStatement and PreparedStatement
+CallableStatement interface is used to call the stored procedures and functions. 
+PreparedStatement example
+```
+        // Connection to your database
+        Connection con = DriverManager.getConnection();
+ 
+        // Query which needs parameters
+        String query
+            = "Select * from students where age> ? and name = ?";
+ 
+        // Prepare Statement
+        PreparedStatement myStmt
+            = con.prepareStatement(query);
+ 
+        // Set Parameters
+        myStmt.setInt(1, 20);
+        myStmt.setStrin(2, 'Prateek');
+ 
+        // Execute SQL query
+        ResultSet myRs = myStmt.executeQuery();
+ 
+        System.out.println('Age      Name');
+ 
+        // Display function to show the Resultset
+        while (myRs.next()) {
+            String Name = rs.getString("name");
+            int age = rs.getInt("age");
+            System.out.println(Name + "     " + age);
+        }
+ 
+        // Close the connection
+        con.close();
+```
+
+CallableStatement example
+```
+//Creating CallableStatement object 
+CallableStatement GFG = con.prepareCall("{call anyProcedure(?, ?, ?)}");
+ 
+//Use GFG.setter() methods to pass IN parameters
+ 
+//Use GFG.registerOutParameter() method to register OUT parameters
+ 
+//Executing the CallableStatement
+ GFG.execute();
+ 
+//Use GFG.getter() methods to retrieve the result 
+```
