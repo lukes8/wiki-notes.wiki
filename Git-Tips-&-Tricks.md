@@ -195,3 +195,10 @@ git pull
 **Tip**
 This is useful when an user want to merge his changes to master branch via Pull Request and so we can easily check his branch what he wants to add.
 With this we can check status of some interested project and so we can learn more about some interested topics/features.
+
+#### How to get more help info about git when not sure about command
+```
+just remember this command - git -h
+for eg. we forgot how to rename local branch and so we can use this help that will show us next options how to use that command
+git branch -h
+```
