@@ -180,3 +180,18 @@ Use git push -f to update your origin with the updated commits.
 
 Resource: https://stackoverflow.com/questions/3042437/how-to-change-the-commit-author-for-one-specific-commit
 ```
+
+### How to checkout remote branch from somebody else who forked the master branch 
+```
+git remote add coworker git://path/to/coworkers/repo.git
+git fetch coworker
+git checkout --track coworker/foo
+```
+This will setup a local branch foo, tracking the remote branch coworker/foo. So when your co-worker has made some changes, you can easily pull them:
+#### Tip
+This is useful when an user want to merge his changes to master branch via Pull Request and so we can easily check his branch what he wants to add.
+With this we can check status of some interested project and so we can learn more about some interested topics/features.
+```
+git checkout foo
+git pull
+```
