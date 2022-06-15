@@ -118,3 +118,33 @@ public class Employee implements Serializable {
   private String lastName;
 }
 ```
+
+### Garbage collector measurement, memory leaks, statistics, 
+```
+-verbose:gc 
+This needs to be passed via JVM argument before you run java application
+
+java -verbose:gc myApplication
+you can use this command when you have some simple application
+
+With maven you need to pass JVM arguments. You will specify JVM properties before you start the application via maven for eg.
+export MAVEN_OPTS='-verbose:gc'
+export MAVEN_OPTS='-Xms256m -Xmx512m'
+
+Example:
+you have some sample maven project SXSSFexample
+you need to pass JVM arg 
+export MAVEN_OPTS='-verbose:gc'
+then you need just to compile your project 
+mvn compile
+and finally just run your app. With this you should now see garbage collector statistics
+mvn exec:java -Dexec.mainClass="example.SXSSFexample"  
+
+
+jconsole
+You can start this command from command line. It will offer you list of processes you want to check
+
+jconsole <process_id>
+
+```
+
