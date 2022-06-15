@@ -148,3 +148,20 @@ jconsole <process_id>
 
 ```
 
+
+### How to check memory info regarding heap, garbage collector in runtime
+```
+Total memory: Runtime.getRuntime().totalMemory()
+Free memory: Runtime.getRuntime().freeMemory()
+Max memory: Runtime.getRuntime().maxMemory()
+Used memory: Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()
+
+# You can format your output to be more clear
+DecimalFormat format = (DecimalFormat) NumberFormat.getInstance(Locale.ENGLISH);
+format.applyPattern("###,###,###,###,##0");
+format.format(Runtime.getRuntime().totalMemory())
+
+This will run the GC manually when you need to free the heap
+Runtime.getRuntime().runFinalization();
+Runtime.getRuntime().gc();
+```
