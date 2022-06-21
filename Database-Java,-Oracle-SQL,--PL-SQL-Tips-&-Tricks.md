@@ -64,3 +64,45 @@ CallableStatement GFG = con.prepareCall("{call anyProcedure(?, ?, ?)}");
  
 //Use GFG.getter() methods to retrieve the result 
 ```
+
+### Hibernate dynamic mapping
+```
+@Entity
+public class Employee implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    private long grossIncome;
+
+    private int taxInPercents;
+
+    @Formula("grossIncome * taxInPercents / 100")
+    private long tax;
+
+}
+```
+
+Another example
+```
+@Formula("PRICE*1.155")
+private float finalPrice;
+
+@Formula("(select min(o.creation_date) from Orders o where o.customer_id = id)")
+private Date firstOrderDate;
+
+
+@Entity
+public class Employee implements Serializable {
+    private Long id;
+    private Double value;
+    private Double value2;
+
+    @Formula("VALUE1 / (select sum(a.VALUE) from employee_table a where a.id = id) * (select sum(a.VALUE2) from employee_table a where a.id = id)")
+    private Double calculatedValue;
+
+}
+```
+
+Useful resource: https://www.baeldung.com/hibernate-dynamic-mapping
