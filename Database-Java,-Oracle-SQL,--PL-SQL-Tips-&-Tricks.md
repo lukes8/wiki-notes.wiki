@@ -65,7 +65,8 @@ CallableStatement GFG = con.prepareCall("{call anyProcedure(?, ?, ?)}");
 //Use GFG.getter() methods to retrieve the result 
 ```
 
-### Hibernate dynamic mapping
+### Hibernate dynamic mapping, @Formula
+When you want to map some view from database and you also want to fetch some calculated data within columns, you can use trick with @Formula 
 ```
 @Entity
 public class Employee implements Serializable {
