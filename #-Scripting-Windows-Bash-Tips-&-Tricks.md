@@ -62,3 +62,6 @@ you can use this script. Call just like this
 ```
 $name_script.cmd <file_name_to_be_deleted>
 ```
+
+Resource: https://pureinfotech.com/delete-large-folder-fast-windows-10/
+
