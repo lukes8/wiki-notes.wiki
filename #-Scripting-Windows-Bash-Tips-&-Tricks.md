@@ -30,3 +30,35 @@ Copy in silent mode, not log any info to output
 ```
 robocopy 'source' 'destination' /e /lev:5 /NFL /NDL /NJH /NJS /nc /ns /np /xf *
 ```
+
+### How to remove folder quickly via cmd
+```
+@ECHO OFF
+ECHO Delete Folder: %CD%?
+PAUSE
+SET FOLDER=%CD%
+CD /
+DEL /F/Q/S "%FOLDER%" > NUL
+RMDIR /Q/S "%FOLDER%"
+EXIT
+```
+or 
+```
+@ECHO OFF
+SET FOLDER=%CD%\%1
+ECHO Delete Folder: %FOLDER%?
+PAUSE
+
+CD /
+DEL /F/Q/S "%FOLDER%" > NUL
+RMDIR /Q/S "%FOLDER%"
+
+echo Completed
+pause 5
+
+EXIT
+```
+you can use this script. Call just like this 
+```
+$name_script.cmd <file_name_to_be_deleted>
+```
