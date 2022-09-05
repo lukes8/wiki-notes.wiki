@@ -202,3 +202,36 @@ just remember this command - git -h
 for eg. we forgot how to rename local branch and so we can use this help that will show us next options how to use that command
 git branch -h
 ```
+
+#### How to compare current and previous commit, or how to compare other commits
+```
+HEAD - this is current commit we are working on
+@ - this is shortcut for HEAD
+HEAD~1 - this is previous commit
+HEAD~2 - this is second previous commit
+@~1..@ - this is range between HEAD and previous commit
+@~2..@ - this is range between HEAD and second previous commit
+@~2..@~1 - this is range between previous commit and second previous commit
+
+Examples:
+Get compare diff between last commit and previous commit - only list of affected files
+git diff --name-status @~1..@
+
+git diff @~1..@~2
+
+Get compare diff between last commit and previous commit - only list of affected files
+git diff-tree -r --name-only @~1..@
+
+Get list of affected files for previous commit with highlighted changes
+git show @~1 
+
+Get list of affected files for previous commit with highlighted changes
+git show --name-only @~1
+
+```
+
+**Tip:** use these commands for efficient work, just to show last work before HEAD
+git show --name-only @~1
+git diff-tree -r --name-only @~4..@
+
+
