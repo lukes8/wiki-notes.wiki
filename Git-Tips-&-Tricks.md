@@ -231,7 +231,8 @@ git show --name-only @~1
 ```
 
 **Tip:** use these commands for efficient work, just to show last work before HEAD
+```
 git show --name-only @~1
 git diff-tree -r --name-only @~4..@
-
+```
 
