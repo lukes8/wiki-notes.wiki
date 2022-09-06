@@ -5,9 +5,27 @@ Example: luke.peace@gmail.com >> peacluk
 Lets open Notepad++ and place some list of emails.
 Lets find and replace them via this regex
 
+luke.peace@gmail.com
+
 FIND: 
 ^([a-z][0,3]).*?\.([a-z][0,4]).*?\r\n
 
 REPLACE:
 $2$1\r\n
+
+RESULT:
+peaceluk  ..here the second regex says..take everything up to 4 letters
+
+OR
+
+luke.pe@gmail.com
+
+FIND: 
+^([a-z][0,3]).*?\.([a-z][3,4]).*?\r\n
+
+REPLACE:
+$2$1\r\n
+
+RESULT:
+nothing because the second regular expr says..take only two options..lastname with 3 or 4 digits
 
