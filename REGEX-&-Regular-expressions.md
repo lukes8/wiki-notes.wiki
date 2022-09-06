@@ -5,6 +5,7 @@ Example: luke.peace@gmail.com >> peacluk
 Lets open Notepad++ and place some list of emails.
 Lets find and replace them via this regex
 
+```
 luke.peace@gmail.com
 
 FIND: 
@@ -29,3 +30,4 @@ $2$1\r\n
 RESULT:
 nothing because the second regular expr says..take only two options..lastname with 3 or 4 digits
 
+```
