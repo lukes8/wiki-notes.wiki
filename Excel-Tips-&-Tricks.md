@@ -1,3 +1,15 @@
+### Shortcuts
+
+```
+ctrl + alt + V = paste with option window
+win + d + p = open dialog for Chart Pivot creation
+Data - Remove duplicates - removes duplicates in selected column
+Data - Sort = sort selected column
+PivotTable ANalyze - Field List = show field list with options what to hide or display for table
+Home - Clipboard - arrow next = open panel with clopboard history that can be used simply (sometimes it fails, just open new sheet or restart excel)
+```
+
+
 ### How to get nick from an email
 
 IN
