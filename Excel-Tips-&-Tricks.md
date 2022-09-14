@@ -12,10 +12,12 @@ peacluk
 ### How to get unique list from multiple columns
 
 IN
+`
 a   a
 b   f
 c   d
 c   a
+`
 
 FORMULA
 =UNIQUE(INDEX(A1:B4,MOD(SEQUENCE(COUNTA(A1:B4))-1, 4)+1,ROUNDUP(SEQUENCE(COUNTA(A1:B4))/4, 0))) 
