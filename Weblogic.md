@@ -18,3 +18,10 @@ _Resources:_
 
 _Possible solution:_
 * jstack can generate thread dump file with all needed information about thread usage, for complex projects is better to use some analysing online tools
+
+* weblogic also has thread dump monitoring, but it is worth to have some other tool to decrypt these complex information thread dump info into better form eg. graph, etc.
+
+
+### Check JVM heap size or Thread dump
+environment >> servers >> your server >> monitoring >> performance >> info about heap
+
