@@ -24,3 +24,4 @@ is used to turn on all levels of logging. Once this is configured, other levels
 TRACE 
 was introduced in version 1.2 and adds even more information to debug level logs. At this level, the amount of logs generated can be overwhelming so be careful. | 600
 ```
+[resource](https://howtodoinjava.com/log4j2/logging-levels/)
