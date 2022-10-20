@@ -177,3 +177,15 @@ log4j.logger.org.hibernate=INFO, A1
 
 Tip: dont use duplicite loggers
 
+example where we can define the SQL commands to be printed on console when querying on repository eg. findAll()
+we need of course to define appender A1 that defines how our logs should be printed and how should look like
+```
+log4j.rootLogger=DEBUG, A1
+log4j.appender.A1=ConsoleAppender
+...specify pattern
+...specify conversionpattern how your message should look like
+log4j.logger.org.hibernate=INFO, A1
+log4j.additivity.org.hibernate=false
+log4j.logger.org.hibernate.SQL=DEBUG, A1
+log4j.additivity.org.hiernate.SQL=false
+```
