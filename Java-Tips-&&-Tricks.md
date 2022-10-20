@@ -165,3 +165,15 @@ This will run the GC manually when you need to free the heap
 Runtime.getRuntime().runFinalization();
 Runtime.getRuntime().gc();
 ```
+
+### Log4j
+old log4j is using different naming for eg. keyword category is the same like logger
+
+instead of old config:
+log4j.category.org.hibernate=INFO, A1
+
+we can use:
+log4j.logger.org.hibernate=INFO, A1
+
+Tip: dont use duplicite loggers
+
