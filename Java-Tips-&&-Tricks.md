@@ -166,7 +166,7 @@ Runtime.getRuntime().runFinalization();
 Runtime.getRuntime().gc();
 ```
 
-### Log4j
+### Log4j category vs logger keyword
 old log4j is using different naming for eg. keyword category is the same like logger
 
 instead of old config:
