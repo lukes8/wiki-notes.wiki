@@ -1,3 +1,37 @@
+### Useful commands - history, ed, SQLPATH, login.sql
+```
+You can enable history to be kept during sqlplus usage
+set history on
+
+You can show list of commands
+history
+
+You can run first command from history
+history 1 run
+
+You can pass arg when script calling, you you will be prompt
+select * from table where id = &1
+
+How to call script from sqlplus
+@script-custom.sql
+
+When you define user environment variable SQLPATH, then you can place your login.sql startup script into this path.
+After that anytime when an user open new session then this script is used before startup
+login.sql
+echo $SQLPATH 
+
+ed
+
+/
+
+define_editor=vi
+
+
+
+
+```
+
+
 ### How to Find All References to an Oracle Table 
 ```
 select table_name, constraint_name, status, owner
