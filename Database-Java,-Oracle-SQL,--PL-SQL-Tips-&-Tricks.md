@@ -1,4 +1,4 @@
-### Useful commands - history, ed, SQLPATH, login.sql
+### Useful commands - history, ed, SQLPATH, login.sql, editor vi
 ```
 You can enable history to be kept during sqlplus usage
 set history on
@@ -20,15 +20,14 @@ After that anytime when an user open new session then this script is used before
 login.sql
 echo $SQLPATH 
 
+If you want to get last command or modify it you can use ed command that open your default text editor
 ed
 
-/
-
+You can also change the default editor like this
 define_editor=vi
 
-
-
-
+To repeat last command just use this one command
+/
 ```
 
 
