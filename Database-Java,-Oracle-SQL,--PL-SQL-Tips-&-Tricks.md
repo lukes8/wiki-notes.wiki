@@ -1,4 +1,4 @@
-### Useful commands - history, ed, SQLPATH, login.sql, editor vi
+### Useful SQLPLUS commands - history, ed, SQLPATH, login.sql, editor vi
 ```
 You can enable history to be kept during sqlplus usage
 set history on
