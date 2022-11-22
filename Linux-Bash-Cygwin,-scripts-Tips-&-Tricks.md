@@ -1,3 +1,24 @@
+### How to search for last command, history, 
+```
+just press CTRL+R and type any letters, with this you can see history commands starting with typed letters
+
+This shows you list of last commands
+$ history
+
+Sometimes the commands are not saved into history after you close session, here is fix how to write last commands from cache to history file
+Tip: Commands are saved into file ~/.bash_history so you can also adjust it
+$ ./gradlew bootRun
+$ history -w
+$ exit
+
+open new session or cygwin, now you should be capable to see your last above commands
+$ history
+
+To clean up history
+$ history -c
+```
+
+
 ### Script to search for some text in EAR/WAR package files via unzip without extracting the file
 Tip: when you need to check something in more packages but dont want to open it
 
