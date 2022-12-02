@@ -1,3 +1,35 @@
+### Useful SQLPLUS commands - login.sql, setrole security, last command, spool
+```
+#The login.sql script is used as startup script before sql session
+and with this keepying in mind you can also call some other scripts from this file for eg.
+@set-admin-role.sql
+@set-spool-setup.sql
+@set-basic-setup.sql
+
+#Set role security
+You can have on db lvl different roles. For eg. lets imagine that we have one table with data called TableA. A standard user can access to this table and view only specific data for his basic role. But when we are going to query this table with administrator user then we can view much more specific data.
+So in such case we have this kind of table that provides data based on privilegies.
+So for eg. admin user can view all data but an user only small part of data.
+
+This can be caused by this query in PL/SQL. This is kind of security that holds our data as much private as we want.
+DBMS_SESSIONS.SET_ROLE 
+
+#Last command from sqlplus can be kept by ;
+
+#When you want to spool query results into file then you can use
+set serveroutput off
+set echo off
+set feed only
+set timing on
+cl scr
+
+spool c:\temp\out.log
+select * from dual;
+set feed on
+select * from dual;
+spool off
+```
+
 ### Useful SQLPLUS commands - history, ed, SQLPATH, login.sql, editor vi
 ```
 You can enable history to be kept during sqlplus usage
