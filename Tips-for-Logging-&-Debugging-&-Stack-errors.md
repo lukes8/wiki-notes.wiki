@@ -1,3 +1,17 @@
+## Logback, line nbr, pattern layout, padding, conversion words
+```
+Example of pattern in logback.xml
+%d{dd-MM-yyyy HH:mm:ss.SSS} %highlight(%-5level) %magenta([%thread]) %yellow(%logger{40}.%M\(%class{0}.java:%line\)) - %msg%throwable%n
+
+Example
+%logger{40}%method:%line   :  %m%n
+
+Good resource:
+https://logback.qos.ch/manual/layouts.html
+
+```
+
+
 ## NoClassDefFound error
 
 You should get full log from your server - not truncated version - and just search for some occurences of ExceptionInInitializerError.
