@@ -1,3 +1,10 @@
+### How to send file via curl
+
+```
+$ curl -F file=@<file.mdb> <url>
+```
+
+
 ### How to search for last command, history -w, history -c
 ```
 just press CTRL+R and type any letters, with this you can see history commands starting with typed letters
