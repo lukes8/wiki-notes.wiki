@@ -1,5 +1,38 @@
 Gradle Useful Commands
 ---- 
+
+### How to pass arguments to task or java app
+```
+cmd line
+./gradlew test -DDEBUG=true --tests '*test1*'
+
+build.gradle file
+test {        
+    if (System.getProperty('DEBUG', 'false') == 'true') {
+        jvmArgs '-Xdebug',
+            '-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=10999'
+    }
+}
+
+OR
+via env variable build.gradle file
+export DEBUG=true
+test {        
+    if (System.getenv('DEBUG') == 'true') {
+        jvmArgs '-Xdebug',
+            '-Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=10999'
+    }
+}
+```
+
+### Gradle wrapper
+```
+It is used directly in repository app
+This wrapper is used to simply wrap gradle with any version
+With this we dont need to install gradle because we are more transparent and gralde is downloaded automatically 
+The version of gradle is placed in folder gradle/gradle-wrapper.properties
+```
+
 #### To select tree of all dependencies for particular app. with gradle wrapper
 ```
 with gradle wrapper:
