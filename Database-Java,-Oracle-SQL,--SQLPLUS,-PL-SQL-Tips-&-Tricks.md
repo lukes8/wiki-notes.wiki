@@ -6,10 +6,10 @@ select * from download_report where status = 3 and start_date >= sysdate-10/1440
 Returns rows that are current in today's date
 select * from download_report where trunc(start_date, 'DD') = trunc(sysdate, 'DD') order by uuid;
 
-Returns current date that is 120 seconds ago, since there are 86400 seconds in a day
+Returns current date that is 120 seconds before, since there are 86400 seconds in a day
 select to_char(sysdate-120/86400, 'HH:MI:SS') from dual;
 
-Returns current date that is 10 minutes ago, since there are 1440 minutes in a day
+Returns current date that is 10 minutes before, since there are 1440 minutes in a day
 select to_char(sysdate-10/1440, 'HH:MI:SS') from dual;
 
 
