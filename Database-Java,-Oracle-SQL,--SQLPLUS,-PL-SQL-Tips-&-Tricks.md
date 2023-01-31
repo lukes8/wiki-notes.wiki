@@ -1,3 +1,20 @@
+### Work with date, sysdate, trunc, to_char, and how to compare data
+```
+It returns rows that are older than max 10 minutes with status 3
+select * from download_report where status = 3 and start_date >= sysdate-10/1440 order by uuid;
+
+Returns rows that are current in today's date
+select * from download_report where trunc(start_date, 'DD') = trunc(sysdate, 'DD') order by uuid;
+
+Returns current date that is 120 seconds ago, since there are 86400 seconds in a day
+select to_char(sysdate-120/86400, 'HH:MI:SS') from dual;
+
+Returns current date that is 10 minutes ago, since there are 1440 minutes in a day
+select to_char(sysdate-10/1440, 'HH:MI:SS') from dual;
+
+
+```
+
 ### Useful SQLPLUS commands - login.sql, setrole security, last command, spool
 ```
 #The login.sql script is used as startup script before sql session
