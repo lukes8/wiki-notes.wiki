@@ -1,3 +1,10 @@
+### How to set custom Datetime format via session 
+```
+With this you can see all date columns in this format (sqlplus)
+alter SESSION set NLS_DATE_FORMAT = 'DD-MM-YYYY HH24:MI:SS';
+
+```
+
 ### Work with date, sysdate, trunc, to_char, and how to compare data
 ```
 It returns rows that are older than max 10 minutes with status 3
