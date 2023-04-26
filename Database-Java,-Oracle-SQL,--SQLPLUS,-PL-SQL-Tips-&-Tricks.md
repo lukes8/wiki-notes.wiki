@@ -1,3 +1,64 @@
+### Useful init script to adjust output of sqlplus before start
+> **Info**: you need to create login.sql script (with below code) inside default $SQLPATH folder for eg. C:\sqlplus\sqlpath
+>
+> **Tip**: you can place next scripts inside same folder and hit them in sqlplus terminal for eg. @my-custom-script.sql 
+
+```
+REM print out anything when we log in
+set termout off
+
+REM DBMS_OUTPUT.PUT_LINE set on and as big as possible
+set serveroutput on size 1000000 format wrapped
+
+REM column width
+column object_name format a30
+column segment_name format a30
+column file_name format a40
+column name format a30
+column file_name format a30
+column what format a30 word_wrapped
+column plan_plus-exp format a100
+
+column start_date format a30
+column end_date format a30
+column status format 99999
+column description format a30
+
+REM removing training blanks from spool
+set trimspool on
+
+REM default to 80 for LONG or CLOB
+set long 5000
+
+REM default widht at which sqlplus wraps out
+set linesize 1000
+
+REM default print column heading every 14 lines
+set pagesize 9999
+
+REM signature
+column global_name new_value gname
+set termout off
+define sql_prompt=idle
+column user_sid new_value sql_prompt
+select lower(user) || '@' || lower('&_CONNECT_IDENTIFIER') user_sid from dual;
+set sqlprompt '&sql_prompt>'
+
+REM sqlplus can now print to the screen
+set termout on
+
+
+set history on
+define_editor=vi
+
+@sqlplus-set-role-admin.sql
+
+alter SESSION set NLS_DATE_FORMAT = 'DD-MM-YYYY HH24:MI:SS';
+
+
+select 'login.sql executed. Sqlplus is now prepared' as INFO from dual;
+```
+
 ### How to set custom Datetime format via session 
 ```
 With this you can see all date columns in this format (sqlplus)
