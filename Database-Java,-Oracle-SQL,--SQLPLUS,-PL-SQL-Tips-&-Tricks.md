@@ -1,6 +1,7 @@
 ### When trigger some constraint exception from Oracle database side, DataIntegrityViolationException
 ```
 You can handle some constraint exception with this try-catch block
+Controller:
 try {
    service.performSomethingOnDbSide();// throws ConstraintViolationException because the inserted data dont have primary key parent
 
@@ -8,6 +9,9 @@ try {
    e.printStack();
    throw new WrapCustomException();
 }
+
+Service:
+@Transactional public void performSomethingOnDbSide() {}
 ```
 
 ### Useful script how to test connection with sql ping to tnsnames, what is oracle wallet
