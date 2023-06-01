@@ -1,3 +1,15 @@
+### When trigger some constraint exception from Oracle database side, DataIntegrityViolationException
+```
+You can handle some constraint exception with this try-catch block
+try {
+   service.performSomethingOnDbSide();// throws ConstraintViolationException because the inserted data dont have primary key parent
+
+} catch (DataIntegrityViolationException e) {
+   e.printStack();
+   throw new WrapCustomException();
+}
+```
+
 ### Useful script how to test connection with sql ping to tnsnames, what is oracle wallet
 ```
 Oracle wallet is something where we have defined our certificates to connect to some SSL server for eg. we can use TCPS protocol that secures Oracle database by encrypting SSL and your server authentication.
