@@ -1,3 +1,16 @@
+### Useful script how to test connection with sql ping to tnsnames, what is oracle wallet
+```
+Oracle wallet is something where we have defined our certificates to connect to some SSL server for eg. we can use TCPS protocol that secures Oracle database by encrypting SSL and your server authentication.
+The certificates can be put into TNS_ADMIN\..\oracle_wallet and then we need to configure ssl details within sqlora.net file 
+
+Print path for where are located these files: tnsnames.ora, sqlnet.ora
+echo %TNS_ADMIN%
+C\Users\<your-user>\network\admin
+
+This should try to ping to specific tnsnames you enter
+tnsping <TNSNAMES>
+```
+
 ### Useful init script to adjust output of sqlplus before start
 > **Info**: you need to create login.sql script (with below code) inside default $SQLPATH folder for eg. C:\sqlplus\sqlpath
 >
