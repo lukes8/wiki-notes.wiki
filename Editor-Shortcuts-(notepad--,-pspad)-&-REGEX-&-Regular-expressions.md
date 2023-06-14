@@ -1,6 +1,9 @@
 #### How to edit text on multi lines, how to place multi cursors on specific positions
+###### Notepad++
 ```
+Settings - Preferences - Editing - Enable Ctrl + Mouse click multi selection
 Hold CTRL, select places where you want to enter text, release CTRL and start typing
+
 or
 Hold SHIFT + ALT + arrows, this simply place your cursor up or down lines and start typing
 ```
