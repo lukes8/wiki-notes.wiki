@@ -1,7 +1,10 @@
-### How to send file via curl
+### Some curl commands, how to send file via curl, how to get zip file etc.
 
 ```
 $ curl -F file=@<file.mdb> <url>
+
+Get file and write it to file system
+$ curl <url> -O -J -L
 ```
 
 
