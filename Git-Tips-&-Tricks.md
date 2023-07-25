@@ -1,3 +1,19 @@
+## To display all commits between specific tags to review the code changes
+> It can be useful for eg. if you want to clarify what is on PROD in comparison with DEV environment. Or to make code review on bitbucket with valid PR. As important thing to proof that new changes were confirmed with approvals.
+
+```
+To display all commits with colourful and tab delimited and truncated output. 
+%<(10,trunc) means that it truncates every string greater than 10 otherwise add some blank spaces to ensure that length string is 10
+git log --pretty=format:"%C(yellow)%h %<(40,trunc)%C(green)%d %<(10,trunc)(author: %cn) %Creset   %<(50,trunc)subject:%s %C(blue)%ci"  6.0.190...6.0.175
+ 
+To display all commits between particular tags (including them) in proper order that match only grep string
+git log --pretty=format:"%C(yellow)%h %<(40,trunc)%C(green)%d %<(10,trunc)(author: %cn) %Creset   %<(50,trunc)subject:%s %C(blue)%ci"  6.0.190...6.0.175 --grep="TODO_FIND_ME "
+ 
+To display only first 10 commits starting from tag 6.0.190
+git log --pretty=format:"%C(yellow)%h %<(40,trunc)%C(green)%d %<(10,trunc)(author: %cn) %Creset   %<(50,trunc)subject:%s"  6.0.190...6.0.175 -10
+ ```
+ 
+
 ## Git log
 Display last 5 commit messages
 ```
