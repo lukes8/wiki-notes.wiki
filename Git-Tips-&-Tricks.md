@@ -1,3 +1,13 @@
+## To display all tags ordered by date with date field
+```
+ascending order
+ git tag --sort=creatordate --format="%(refname:strip=2) %09%09 %(creatordate:short)"
+
+desc order
+ git tag --sort=-creatordate --format="%(refname:strip=2) %09%09 %(creatordate:short)"
+
+```
+
 ## To display all commits between specific tags to review the code changes
 > It can be useful for eg. if you want to clarify what is on PROD in comparison with DEV environment. Or to make code review on bitbucket with valid PR. As important thing to proof that new changes were confirmed with approvals.
 
