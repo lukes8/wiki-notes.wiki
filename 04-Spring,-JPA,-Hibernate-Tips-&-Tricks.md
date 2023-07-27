@@ -1,3 +1,24 @@
+### Annotation @ConfigurationProperties("app")
+
+```
+Simple saying, it lets option how spring can automatically bind the properties from yml file to java class attributes.
+app - it is a prefix we can expect in yml file for eg. 
+
+application.yml:
+app:
+  name: 'Luke'
+  job: 'green'
+
+@ConfigurationProperties("app")
+class PersonVO {
+string name;
+string job;
+}
+
+https://mkyong.com/spring-boot/spring-boot-configurationproperties-example/
+
+```
+
 ### How to add new entity within hibernate, hibernate.cfg.xml
 > Configuration file for hibernate where we can define all connection details like
 > 
