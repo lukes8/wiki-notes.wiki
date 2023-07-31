@@ -1,3 +1,24 @@
+### Liquibase, DATABASECHANGELOG, changeset
+```
+changeset - table_name_desc_change.xml
+DATABASECHANGELOG - this useful table is used to view all changes for particular table objects
+We can very simple check what all operations were done under particular db objects.
+
+For example:
+we have new changeset with insert query for table STUDENT - changeset STUDENT_LUKE.xml
+insert into student ('Luke', 'new student');
+commit;
+
+After liquibase is generated you can see something like this:
+Changeset /table/STUDENT.xml::STUDENT_LUKE::luke ran succesfully
+
+Useful command to list last db changes:
+select * from databasechangelog order by dateexecuted asc, orderexecuted asc;
+
+```
+
+
+
 ### When trigger some constraint exception from Oracle database side, DataIntegrityViolationException
 ```
 You can handle some constraint exception with this try-catch block
