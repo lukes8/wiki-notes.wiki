@@ -1,3 +1,8 @@
+### Shortcuts Visual studio Code
+```
+bookmarks - ctrl + alt + j/l toggle next occurence
+```
+
 ### Great tools, icons, images, resources by Jonas
 ```
 https://codingheroes.io/resources/
