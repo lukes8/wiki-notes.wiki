@@ -14,3 +14,8 @@ https://fontawesome.com/icons/dove?f=classic&s=solid
 Holiday tracker app
 http://lukihocesty.jednoduse.cz/timeline-holidays-tracker-app/
 ```
+
+### Google maps
+```
+
+```
