@@ -1,6 +1,7 @@
 ### Shortcuts Visual studio Code
 ```
-bookmarks - ctrl + alt + j/l toggle next occurence
+bookmarks - ctrl + alt + j/l ..... toggle next occurence
+alt + shift + o ..... remove unused imports
 ```
 
 ### Great tools, icons, images, resources by Jonas
