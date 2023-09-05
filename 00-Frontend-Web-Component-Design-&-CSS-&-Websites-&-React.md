@@ -1,3 +1,8 @@
+### How to add or remove multiple class to div component
+```
+https://www.geeksforgeeks.org/how-to-add-or-remove-multiple-classes-to-a-reactjs-component/
+```
+
 ### Shortcuts Visual studio Code
 ```
 bookmarks - ctrl + alt + j/l ..... toggle next occurence
