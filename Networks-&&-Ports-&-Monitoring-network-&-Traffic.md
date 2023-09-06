@@ -1,9 +1,11 @@
 ### CORS, what is it and how to allow frontend code to be able accessing resources cross-origin 
+
+> Adding mode: 'no-cors' won’t magically make things work. Browsers by default block frontend code from accessing resources cross-origin. If a site sends Access-Control-Allow-Origin in its responses, then browsers will relax that blocking and allow your code to access the response.
+
+> But if a site doesn’t send the Access-Control-Allow-Origin header in its responses, then there’s no way your frontend JavaScript code can directly access responses from that site. In particular, specifying mode: 'no-cors' won’t fix that (in fact it’ll just make things worse).
+> See more info https://stackoverflow.com/questions/54896998/how-to-process-fetch-response-from-an-opaque-type
+
 ```
-Adding mode: 'no-cors' won’t magically make things work. Browsers by default block frontend code from accessing resources cross-origin. If a site sends Access-Control-Allow-Origin in its responses, then browsers will relax that blocking and allow your code to access the response.
-
-But if a site doesn’t send the Access-Control-Allow-Origin header in its responses, then there’s no way your frontend JavaScript code can directly access responses from that site. In particular, specifying mode: 'no-cors' won’t fix that (in fact it’ll just make things worse).
-
 Here is possible solution, lets assume php backend server + reactJS frontend app
 Add this into php (this is origin or site where you want to access resources)
 header("Content-type: application/json; charset=UTF-8");
