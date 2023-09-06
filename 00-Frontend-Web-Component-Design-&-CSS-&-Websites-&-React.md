@@ -1,3 +1,52 @@
+### React useCallback, dependency argument, only when needs to be run
+```
+    const [movies, setMovies] = useState([]);
+
+    // if we would be using some external state then is better to use useCallback instead of useEffect
+    // but this is const object and hence we need to call it in proper order (function is visible anywhere but object must be first declared and called after its code)
+    const fetchMoviesHandler = useCallback(() => {
+
+        try {
+            let url = 'https://cat-fact.herokuapp.com/facts/';
+            // let url = 'https://swapi.dev/api/films/';
+
+            fetch(url).then(response => {
+                if (!response.ok) {
+                    throw new Error('something went wrong here!');
+                }
+
+                return response.json();
+            }).then(data => {
+
+                 const transformedMovies = data.results.map(movieData => {
+                     return {
+                         id: movieData.episode_id,
+                         title: movieData.title,
+                         openingText: movieData.opening_crawl
+                    }
+                 });
+                setMovies(transformedMovies);
+                console.log(transformedMovies);
+                console.log(data.count);
+                console.log('infinity?');
+                setMovies(data);
+
+                
+
+            })
+        } catch(error) {
+            console.log(error.message);
+        }
+    }, []);//second dependency
+
+
+    useEffect(() => {
+        fetchMoviesHandler();
+    }, [fetchMoviesHandler]);
+
+    
+```
+
 ### Javascript Hoisting, difference between function and const
 ```
 Hoisting is a JavaScript mechanism where variables and function declarations are moved to the top of their scope before code execution.
