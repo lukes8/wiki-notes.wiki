@@ -1,3 +1,11 @@
+### Javascript Hoisting, difference between function and const
+```
+Hoisting is a JavaScript mechanism where variables and function declarations are moved to the top of their scope before code execution.
+
+THis is not considered as hoisting
+const someMethod = useCallback(...);
+```
+
 ### React useEffect, fetch api, try catch http response, fetchMovies function
 ```
 
