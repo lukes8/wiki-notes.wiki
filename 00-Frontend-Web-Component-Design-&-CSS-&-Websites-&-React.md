@@ -1,3 +1,54 @@
+### React useEffect, fetch api, try catch http response, fetchMovies function
+```
+
+    const [movies, setMovies] = useState([]);
+
+    // second arg is dependency, when is changed then function is again reloaded
+    // functions are real objects and can be changed any time
+    // the fetchMoviesHandler function is changed (it is object) whenever the component is re-rendered (refresh page)
+    // therefore we dont use fetchMoviesHandler as second dependency arg 
+    useEffect(() => {
+        fetchMoviesHandler();
+    }, []);
+
+    // this is fine but it may cause some issues if our function (fetchmovies) would be using some external state 
+
+    // functions are real objects and can be change any time
+    function fetchMoviesHandler() {
+
+        try {
+            let url = 'https://swapi.dev/api/films/';
+
+            fetch(url).then(response => {
+                if (!response.ok) {
+                    throw new Error('something went wrong here!');
+                }
+
+                return response.json();
+            }).then(data => {
+
+                 const transformedMovies = data.results.map(movieData => {
+                     return {
+                         id: movieData.episode_id,
+                         title: movieData.title,
+                         openingText: movieData.opening_crawl
+                     }
+                 });
+                 setMovies(transformedMovies);
+                 console.log(transformedMovies);
+                 console.log(data.count);
+                console.log('infinity?');
+                setMovies(data);
+
+                
+
+            })
+        } catch(error) {
+            console.log(error.message);
+        }
+    }
+```
+
 ### How to add or remove multiple class to div component
 ```
 https://www.geeksforgeeks.org/how-to-add-or-remove-multiple-classes-to-a-reactjs-component/
