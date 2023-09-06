@@ -8,6 +8,10 @@ Possible reasons:
 - CORS
 - Network Failure
 - URL scheme must be http or https for CORS request
+
+Next error message from React app and fetch function
+
+localhost/:1 Access to fetch at 'http://localhost/php-rest-api/products?note=notes&amount=1&flavor=boruvka&user_id=veja' from origin 'http://localhost:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
 ```
 
 
