@@ -1,3 +1,9 @@
+### How to make a printscreen on WIN
+```
+alt + shift + S - you can also start drawing on the image you opened
+```
+
+
 #### How to edit text on multi lines, how to place multi cursors on specific positions
 ###### Notepad++
 ```
