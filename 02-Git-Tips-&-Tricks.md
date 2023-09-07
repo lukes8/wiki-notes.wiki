@@ -1,3 +1,14 @@
+### How to remove commit in specific branch
+```
+git reset --hard HEAD~1 ... means commit before head (means you remove commit you are sitting on and reset/return to previous one)
+git reset --hard HEAD .. means just display message that you are on the HEAD (git doesnt know where we want to reset current commit)
+git reset --hard HEAD~2 ... means commit before head + one commit (other words, please take the commit that is 2 commit 'years' old)
+git reset --hard <sha1-commit-id> ... means specific commit
+
+
+```
+
+
 ## To display all tags ordered by date with date field
 ```
 ascending order
