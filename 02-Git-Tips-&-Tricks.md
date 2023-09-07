@@ -1,3 +1,10 @@
+### How to get git help from cmd
+```
+git help
+git help push or git push --help ... means open help web page with everything around push command
+
+```
+
 ### How to remove commit in specific branch
 ```
 git reset --hard HEAD~1 ... means commit before head (means you remove commit you are sitting on and reset/return to previous one)
