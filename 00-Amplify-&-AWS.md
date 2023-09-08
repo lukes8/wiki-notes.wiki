@@ -1,3 +1,21 @@
+### Amplify deployment and hosted apps, difference between staging and main app
+```
+In first wave you create staging app on your local
+This app is not supposed to be deployed on AWS hosting, it is only localhost
+https://staging.<APP_ID>.amplifyapp.com/
+amplify pull --appId <APP_ID> --envName staging
+
+Finally you can deploy your app to next environment (main)
+The APP_ID will be different and region maybe as well
+https://main.<APP_ID>.amplifyapp.com/
+amplify pull --appId <APP_ID> --envName main
+
+```
+Main takeaways
+> both env (staging, main) has custom databases
+> you cannot transfer database from stage to main (probably)
+> you can pull any of app from env, but better is keep proper order (staging on localhost, then deploy)
+
 ### AWS billing, list of services, route 53
 ```
 https://us-east-1.console.aws.amazon.com/billing/home?region=us-east-1#/bills
@@ -5,9 +23,13 @@ https://us-east-1.console.aws.amazon.com/billing/home?region=us-east-1#/bills
 https://us-east-1.console.aws.amazon.com/route53/v2/home#Dashboard
 ```
 
-### AWS APIs
+### AWS APIs, change API KEY, expiration
 ```
 https://us-east-1.console.aws.amazon.com/appsync/home?region=us-east-1#/apis
+
+There in amplify app is file aws-exports.js in the root
+Here you can set new API KEY if needed (for proper region)
+Tip: you can change expiration date for at least one year
 
 ```
 
