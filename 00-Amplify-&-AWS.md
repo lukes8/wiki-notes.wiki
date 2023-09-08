@@ -10,13 +10,14 @@ Finally you can deploy your app to next environment (main)
 The APP_ID will be different and region maybe as well
 https://main.<APP_ID>.amplifyapp.com/
 amplify pull --appId <APP_ID> --envName main
-https://us-north-1.admin.amplifyapp.com/admin/<APP_ID>/main/data-manager
+https://us-east-1.admin.amplifyapp.com/admin/<APP_ID>/main/data-manager
 
 ```
 Main takeaways
 > both env (staging, main) has custom databases
 > you cannot transfer database from stage to main (probably)
 > you can pull any of app from env, but better is keep proper order (staging on localhost, then deploy)
+> use US-EAST-1
 
 ### AWS billing, list of services, route 53
 ```
