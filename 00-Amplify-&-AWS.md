@@ -1,3 +1,9 @@
+### AWS amplify deployment url
+You can check status of deployment or pull your app to your local (dont forget to push your changes on github to be in sync)
+```
+https://eu-north-1.console.aws.amazon.com/amplify/home?region=eu-north-1#/<APP_ID>
+```
+
 ### Amplify deployment and hosted apps, difference between staging and main app, amplify UI 
 ```
 In first wave you create staging app on your local
