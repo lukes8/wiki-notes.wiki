@@ -1,14 +1,16 @@
-### Amplify deployment and hosted apps, difference between staging and main app
+### Amplify deployment and hosted apps, difference between staging and main app, amplify UI 
 ```
 In first wave you create staging app on your local
 This app is not supposed to be deployed on AWS hosting, it is only localhost
 https://staging.<APP_ID>.amplifyapp.com/
 amplify pull --appId <APP_ID> --envName staging
+https://eu-north-1.admin.amplifyapp.com/admin/<APP_ID>/main/data-manager
 
 Finally you can deploy your app to next environment (main)
 The APP_ID will be different and region maybe as well
 https://main.<APP_ID>.amplifyapp.com/
 amplify pull --appId <APP_ID> --envName main
+https://us-north-1.admin.amplifyapp.com/admin/<APP_ID>/main/data-manager
 
 ```
 Main takeaways
