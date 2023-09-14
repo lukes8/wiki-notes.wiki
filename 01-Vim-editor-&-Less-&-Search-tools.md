@@ -1,4 +1,10 @@
-### How to undo or forward changes
+### How to undo or redo changes
+```
+:u 
+:u2 ... to undo 2 changes
+:redo or CTRL + R ... to redo changes
+:undolist ... list of last changes
+```
 
 
 ### How to quickly quick work (with saving for future) and return back
