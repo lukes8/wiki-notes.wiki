@@ -1,3 +1,10 @@
+### How to copy, paste lines
+```
+yy ... copy whole line (just like dd delete whole line)
+p ... paste line under cursor
+P ... paste line above cursor
+```
+
 ### How to display number of rows
 ```
 :set number
