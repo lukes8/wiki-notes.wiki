@@ -1,3 +1,9 @@
+### How to go back/forward to last cursor position
+```
+ctrl + O ... back
+ctrl + I ... forward
+```
+
 ### How to undo or redo changes
 ```
 :u 
