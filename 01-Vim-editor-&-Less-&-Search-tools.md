@@ -1,3 +1,8 @@
+### How to display number of rows
+```
+:set number
+```
+
 ### How to go back/forward to last cursor position
 ```
 ctrl + O ... back
