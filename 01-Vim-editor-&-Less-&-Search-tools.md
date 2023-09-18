@@ -1,3 +1,9 @@
+### How to move line up or down
+```
+:m +2
+:m -20 
+```
+
 ### How to copy, paste lines
 ```
 yy ... copy whole line (just like dd delete whole line)
