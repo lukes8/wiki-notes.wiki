@@ -1,3 +1,41 @@
+### How to use promises, async, await
+```
+great takeaways guide
+https://dmitripavlutin.com/javascript-fetch-async-await/
+
+                createOrder(item.choosedFlavor, item.amount)
+                    .then(result => {
+                        console.log(result.message)        
+                        console.log(result.id)        
+                    });
+
+
+
+async function createOrder(flavor, amount) {
+
+        // alert(amount);
+        let url = `http://localhost/php-rest-api/products?note=${note}&amount=${amount}&flavor=${flavor}&user_id=${userId}`;
+
+        console.log(url);
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                mode: 'cors', // no-cors, cors, *same-origin (cors is default)
+            });
+
+            if (!response.ok) {
+                throw new Error('something went wrong!');
+            }
+            const result = await response.json();
+            return result;
+
+        } catch (error) {
+            console.log(error.message);
+        }
+
+    }
+```
+
 ### Great tools, icons, images, resources by Jonas
 ```
 https://codingheroes.io/resources/
