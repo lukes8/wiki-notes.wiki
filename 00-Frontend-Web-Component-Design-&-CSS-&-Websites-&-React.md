@@ -3,12 +3,11 @@
 great takeaways guide
 https://dmitripavlutin.com/javascript-fetch-async-await/
 
-                createOrder(item.choosedFlavor, item.amount)
-                    .then(result => {
-                        console.log(result.message)        
-                        console.log(result.id)        
-                    });
-
+createOrder(item.choosedFlavor, item.amount)
+    .then(result => {
+        console.log(result.message)        
+        console.log(result.id)        
+});
 
 
 async function createOrder(flavor, amount) {
