@@ -1,3 +1,19 @@
+### Typical errors, Uncaught runtime errors:
+```
+Cannot read properties of null (reading 'id')
+Where:
+<div>{props.choosedOrder.id}</div>
+
+Cause: 
+choosedOrder object is null because 
+const [choosedOrder, setChoosedOrder] = useState(null);
+
+How to solve?
+{props.choosedOrder ? props.choosedOrder.id : null}
+or
+const [choosedOrder, setChoosedOrder] = useState({});
+```
+
 
 ### Shortcuts Visual studio Code
 ```
