@@ -1,3 +1,16 @@
+
+### Shortcuts Visual studio Code
+```
+bookmarks - ctrl + alt + j/l ..... toggle next occurence
+alt + shift + o ..... remove unused imports
+
+To clear all recently opened files from history
+Press Ctrl + Shift + P
+Then, within the Quick Open bar, type in >Clear Recently Opened
+
+or you can just remove it after you press CTRL + E. There is an icon for deletion
+```
+
 ### How to use promises, async, await
 ```
 great takeaways guide
@@ -167,12 +180,6 @@ const someMethod = useCallback(...);
 ### How to add or remove multiple class to div component
 ```
 https://www.geeksforgeeks.org/how-to-add-or-remove-multiple-classes-to-a-reactjs-component/
-```
-
-### Shortcuts Visual studio Code
-```
-bookmarks - ctrl + alt + j/l ..... toggle next occurence
-alt + shift + o ..... remove unused imports
 ```
 
 ### Websites, web component projects
