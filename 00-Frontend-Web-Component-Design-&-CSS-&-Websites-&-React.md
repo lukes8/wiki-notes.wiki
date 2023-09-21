@@ -80,6 +80,7 @@ https://fontawesome.com/icons/dove?f=classic&s=solid
 Webs eshops, inspiration icons, layout (this is not advertising)
 https://www.econea.cz/
 drmax.cz
+www.klorane.com/
 ```
 
 
