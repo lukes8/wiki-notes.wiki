@@ -1,3 +1,18 @@
+### useEffect, debouncing of user input for 500 ms, cleanup function
+```
+debouncing - technique to debounc user input to wait until user is done with typing for eg. after 500 ms
+
+cleanup func is run before every side effect function execution
+useEffect(() => {
+// some side effect function
+// setFormIsValid(condition);
+
+return () => { console.log('CLEANUP ') };
+
+}, [email]);
+
+```
+
 ### Typical errors, Uncaught runtime errors:
 ```
 Cannot read properties of null (reading 'id')
