@@ -1,3 +1,50 @@
+### How to get path variables from php server http request
+```
+In this case we received request with GET method and get data via _GET global object
+We can have this url with path variables
+http://localhost/your-php-server/items/?sort=true&sortProperty=id&sortDirection=asc&numberOfElements=1&size=10&totalPages=10&page=1
+
+switch ($method) {
+    case "GET":
+
+        $data = [
+            "sort" => $_GET['sort'] ?? '',
+            'sortProperty' => $_GET['sortProperty'] ?? '',
+            'sortDirection' => $_GET['sortDirection'] ?? '',
+            'numberOfElements' => $_GET['numberOfElements'] ?? '',
+            'size' => $_GET['size'] ?? '',
+            'totalPages' => $_GET['totalPages'] ?? '',
+            'page' => $_GET['page'] ?? '',
+        ];
+
+        error_log(sizeof($data));
+        error_log($data['sort']);
+        error_log($_GET['sort'] ?? '');
+        echo json_encode($this->gateway->getAllAsPageable($data)); // this returns response with json list
+
+```
+
+
+### How to receive JSON POST with PHP, path variables, _GET
+```
+How to receive passed json body via POST request from php server request 
+// Takes raw data from the request
+$json = file_get_contents('php://input');
+
+// Converts it into a PHP object
+$data = json_decode($json);
+
+```
+
+### http status codes, json response body
+```
+200 OK
+201 CREATED
+204 NO CONTENT
+404 NOT FOUND - in this case the http response doesnt have json body even it was sent by lets say php server
+
+```
+
 ### useEffect, debouncing of user input for 500 ms, cleanup function
 ```
 useEffect - is runs after every component render cycle or lets say whenevery component was re-evaluated
@@ -68,6 +115,9 @@ const [choosedOrder, setChoosedOrder] = useState({});
 
 ### Shortcuts Visual studio Code
 ```
+To move line up or down press
+ALT + arrow
+
 bookmarks - ctrl + alt + j/l ..... toggle next occurence
 alt + shift + o ..... remove unused imports
 
