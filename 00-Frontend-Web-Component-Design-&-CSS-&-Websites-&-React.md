@@ -3,13 +3,24 @@
 debouncing - technique to debounc user input to wait until user is done with typing for eg. after 500 ms
 
 cleanup func is run before every side effect function execution
+it ensures that for example http fetch will be not executing every time when user typing but after some delay that is cool
+t [formIsValid, setFormIsValid] = useState();
 useEffect(() => {
-// some side effect function
-// setFormIsValid(condition);
 
-return () => { console.log('CLEANUP ') };
+    const timer = setTimeout(() => {
+        console.log('FormIsValid');
 
-}, [email]);
+        setFormIsValid(
+            userId.includes('@')
+        );
+    }, 1000);
+
+    return () => {
+        console.log('CLEANUP');
+        clearTimeout(timer);
+
+    }
+}, [userId]);
 
 ```
 
