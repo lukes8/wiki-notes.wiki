@@ -1,3 +1,108 @@
+### Arrays in php
+```
+<?php
+$array = array(
+    "foo" => "bar",
+    "bar" => "foo",
+);
+
+// Using the short array syntax
+$array = [
+    "foo" => "bar",
+    "bar" => "foo",
+];
+?>
+
+<?php
+$array = array(
+    1    => "a",
+    "1"  => "b",
+    1.5  => "c",
+    true => "d",
+);
+var_dump($array);
+?>
+
+In this case the output will be.
+As all the keys in the above example are cast to 1, the value will be overwritten on every new element and the last assigned value "d" is the only one left over.
+array(1) {
+  [1]=>
+  string(1) "d"
+}
+
+Another example
+<?php
+$array = array(
+         "a",
+         "b",
+    6 => "c",
+         "d",
+);
+var_dump($array);
+?>
+
+In this case the output would be like this as key are generated with indexes automatically 
+array(4) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [6]=>
+  string(1) "c"
+  [7]=>
+  string(1) "d"
+}
+
+We can have also array with different kind of object types
+<?php
+$array = array(
+    "foo" => "bar",
+    "bar" => "foo",
+    100   => -100,
+    -100  => 100,
+);
+var_dump($array);
+?>
+
+For this case the output would be
+array(4) {
+  ["foo"]=>
+  string(3) "bar"
+  ["bar"]=>
+  string(3) "foo"
+  [100]=>
+  int(-100)
+  [-100]=>
+  int(100)
+}
+
+```
+
+### How to enumare through json object
+```
+const pageable = {
+    
+    sort: "true",
+    sortProperty: sortProperty,
+    sortDirection: sortDirection,
+    numberOfElements: 1,
+    size: 10,
+    totalPages: 10,
+    page: 1,
+};
+var url_suffix = URL + '?';
+for (var key in pageable) {
+    if (pageable.hasOwnProperty(key)) {
+        url_suffix += key + '=' + pageable[key] + '&';
+    }
+}
+console.log(url_suffix.slice(0, -1));
+
+Result
+http://localhost/your-php-server/items/?sort=true&sortProperty=id&sortDirection=asc&numberOfElements=1&size=10&totalPages=10&page=1
+
+```
+
 ### How to get path variables from php server http request
 ```
 In this case we received request with GET method and get data via _GET global object
