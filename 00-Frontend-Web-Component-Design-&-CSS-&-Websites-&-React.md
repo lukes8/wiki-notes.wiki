@@ -233,6 +233,12 @@ const [choosedOrder, setChoosedOrder] = useState({});
 
 ### Shortcuts Visual studio Code
 ```
+To remove line
+CTRL + SHIFT + K
+
+To duplicate line
+SHIFT + ALT + arrow
+
 To move line up or down press
 ALT + arrow
 
