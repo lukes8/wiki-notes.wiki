@@ -3,7 +3,7 @@
 useEffect - is runs after every component render cycle or lets say whenevery component was re-evaluated
 useEffect(() => {}, [])  ... this runs only for first time when component is mounted
 useEffect(() => {}) ... it runs every time after component render cycle
-useEffect(() => {}, [email]) ... runs whenever component was re-evaluated OR state email has changed
+useEffect(() => {}, [email]) ... runs whenever component was re-evaluated AND state email has changed that means it runs for first time render cycle and then waiting for typing email
 
 
 
