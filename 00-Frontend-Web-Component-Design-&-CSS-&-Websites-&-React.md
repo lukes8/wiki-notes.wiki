@@ -1,5 +1,6 @@
 ### Arrays in php
 ```
+Arrays have keys and values as below
 <?php
 $array = array(
     "foo" => "bar",
