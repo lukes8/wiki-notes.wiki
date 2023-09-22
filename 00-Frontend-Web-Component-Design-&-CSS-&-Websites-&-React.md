@@ -7,10 +7,14 @@ useEffect(() => {}, [email]) ... runs whenever component was re-evaluated AND st
 
 
 
-debouncing - technique to debounc user input to wait until user is done with typing for eg. after 500 ms
+DEBOUNCING
+it is a technique to debounc user input to wait until user is done with typing for eg. after 500 ms
 
-cleanup func is run before every side effect function execution and it is not triggered on first render cycle
-it ensures that for example http fetch will be not executing every time when user typing but after some delay that is cool
+CLEANUP FUNC
+it runs before every side effect function execution and it runs on first render cycle /mounting component
+
+Example cleanup + debouncing
+it ensures that for example http fetch will be not executing every time when user typing but after some delay and on first render cycle
 t [formIsValid, setFormIsValid] = useState();
 useEffect(() => {
 
@@ -28,6 +32,20 @@ useEffect(() => {
 
     }
 }, [userId]);
+
+Example cleanup with no dependency
+And cleanup func in this case would run when the component is removed 
+So in this case for example when I log in and component is removed from DOM we see the cleanup 
+It ensures that it is called after component is unmounted/removed or leaved
+
+useEffect(() => {
+
+    console.log('EFFECT RUNNING');
+
+    return () => {
+        console.log('EFFECT CLEANUP');
+    }
+}, []);
 
 ```
 
