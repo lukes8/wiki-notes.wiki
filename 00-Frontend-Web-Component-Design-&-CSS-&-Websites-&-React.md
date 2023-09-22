@@ -6,9 +6,10 @@ useEffect(() => {}) ... it runs every time after component render cycle
 useEffect(() => {}, [email]) ... runs whenever component was re-evaluated OR state email has changed
 
 
+
 debouncing - technique to debounc user input to wait until user is done with typing for eg. after 500 ms
 
-cleanup func is run before every side effect function execution
+cleanup func is run before every side effect function execution and it is not triggered on first render cycle
 it ensures that for example http fetch will be not executing every time when user typing but after some delay that is cool
 t [formIsValid, setFormIsValid] = useState();
 useEffect(() => {
