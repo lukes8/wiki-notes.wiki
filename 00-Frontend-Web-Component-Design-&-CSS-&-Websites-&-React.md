@@ -1,5 +1,11 @@
 ### useEffect, debouncing of user input for 500 ms, cleanup function
 ```
+useEffect - is runs after every component render cycle or lets say whenevery component was re-evaluated
+useEffect(() => {}, [])  ... this runs only for first time when component is mounted
+useEffect(() => {}) ... it runs every time after component render cycle
+useEffect(() => {}, [email]) ... runs whenever component was re-evaluated OR state email has changed
+
+
 debouncing - technique to debounc user input to wait until user is done with typing for eg. after 500 ms
 
 cleanup func is run before every side effect function execution
