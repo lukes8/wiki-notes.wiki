@@ -1,3 +1,15 @@
+### Null in php, concatenate strings
+```
+$b = null;
+echo "b is " . is_null($b) . "<br>";
+
+With '.' we can join the strings
+$a = 'Hello';
+ 
+// now $a contains "HelloWorld!"
+$a .= " World!";
+```
+
 ### Arrays in php
 ```
 Arrays have keys and values as below
