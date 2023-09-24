@@ -263,7 +263,9 @@ SHIFT + ALT + arrow
 To move line up or down press
 ALT + arrow
 
-bookmarks - ctrl + alt + j/l ..... toggle next occurence
+Bookmarks
+ctrl + alt + k ..... put bookmark on specific line
+ctrl + alt + j/l ..... toggle next occurence
 alt + shift + o ..... remove unused imports
 
 To clear all recently opened files from history
