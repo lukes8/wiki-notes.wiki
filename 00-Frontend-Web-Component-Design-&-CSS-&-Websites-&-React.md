@@ -251,6 +251,9 @@ const [choosedOrder, setChoosedOrder] = useState({});
 
 ### Shortcuts Visual studio Code
 ```
+To display list of methods/fields (no matter if reactjs or php)
+CTRL + SHIFT + O
+
 To remove line
 CTRL + SHIFT + K
 
