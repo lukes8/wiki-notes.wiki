@@ -43,7 +43,7 @@ do
                                echo $title:$tag:$tag_date
 
                                git branch -r | grep -in release
-                               echo "$title_for_sprint $title $env"
+                               echo "helm upgrade $title_for_sprint hlm-all/$title --version 1.2 --set image.tag=12345 --set profileActive=$env"
 
                                cd ..
                                echo 
