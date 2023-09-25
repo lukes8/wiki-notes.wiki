@@ -1,3 +1,5 @@
+
+
 ### catch error in promise, reactJS
 ```
 await fetch("/charge/pay", headers).then((response) => {
@@ -315,6 +317,9 @@ async function createOrder(flavor, amount) {
 ### Great tools, icons, images, resources by Jonas
 ```
 https://codingheroes.io/resources/
+
+Send email from your code (good css design)
+https://www.emailjs.com/
 
 Images
 https://unsplash.com/photos/KJzjIY_3lEY
