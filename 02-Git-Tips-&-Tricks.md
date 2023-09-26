@@ -1,4 +1,4 @@
-### To checkount to specific tag
+### To checkout to specific tag
 ```
 git checkout tags/<tag> -b <branch>
 ```
