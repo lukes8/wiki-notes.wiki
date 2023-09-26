@@ -1,3 +1,20 @@
+### To checkount to specific tag
+```
+git checkout tags/<tag> -b <branch>
+```
+
+### To display all tags ordered by date with date field
+```
+ascending order
+ git tag --sort=creatordate --format="%(refname:strip=2) %09%09 %(creatordate:short)"
+
+desc order
+ git tag --sort=-creatordate --format="%(refname:strip=2) %09%09 %(creatordate:short)"
+
+```
+
+
+
 ### How to get git help from cmd
 ```
 git help
@@ -12,17 +29,6 @@ git reset --hard HEAD .. means just display message that you are on the HEAD (gi
 git reset --hard HEAD~2 ... means commit before head + one commit (other words, please take the commit that is 2 commit 'years' old)
 git reset --hard <sha1-commit-id> ... means specific commit
 
-
-```
-
-
-## To display all tags ordered by date with date field
-```
-ascending order
- git tag --sort=creatordate --format="%(refname:strip=2) %09%09 %(creatordate:short)"
-
-desc order
- git tag --sort=-creatordate --format="%(refname:strip=2) %09%09 %(creatordate:short)"
 
 ```
 
