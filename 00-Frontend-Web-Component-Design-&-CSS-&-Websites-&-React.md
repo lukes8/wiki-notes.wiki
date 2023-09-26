@@ -1,4 +1,21 @@
+### EmailJS, Send Email Directly From Your Code
+```
+npm install @emailjs/browser 
+https://dashboard.emailjs.com/admin
 
+https://www.abstractapi.com/guides/react-send-email-from-your-app-without-a-backend
+var templateParams = {
+    name: 'James',
+    notes: 'Check this out!'
+};
+ 
+emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+    .then(function(response) {
+       console.log('SUCCESS!', response.status, response.text);
+    }, function(error) {
+       console.log('FAILED...', error);
+    });
+```
 
 ### catch error in promise, reactJS
 ```
