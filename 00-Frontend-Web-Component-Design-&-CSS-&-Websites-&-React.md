@@ -350,6 +350,9 @@ https://www.eggradients.com/shades-of-green-color
 Fonts, icons (needs to create custom kitset)
 https://fontawesome.com/icons/dove?f=classic&s=solid
 
+Icons fb, linked in etc.
+www.ionic.io
+
 Webs eshops, inspiration icons, layout (this is not advertising)
 https://www.econea.cz/
 drmax.cz
