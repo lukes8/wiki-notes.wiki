@@ -331,8 +331,11 @@ async function createOrder(flavor, amount) {
     }
 ```
 
-### Great tools, icons, images, resources by Jonas
+### Great tools, icons, images, resources by Jonas, animations
 ```
+Waves effect
+https://getwaves.io/
+
 https://codingheroes.io/resources/
 
 Send email from your code (good css design)
@@ -351,6 +354,8 @@ Webs eshops, inspiration icons, layout (this is not advertising)
 https://www.econea.cz/
 drmax.cz
 www.klorane.com/
+
+
 ```
 
 
