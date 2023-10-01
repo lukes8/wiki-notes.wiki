@@ -1,3 +1,20 @@
+### php, hashing, bcrypt, base64, salt, session, btoa function to encrypt via base64
+```
+When Basic is used for the Authorization header, the authentication information is username:password in [Base64](https://en.wikipedia.org/wiki/Base64) encoding.
+
+PHP only sets the PHP_AUTH_USER and PHP_AUTH_PW fields from the Authorization field. The HTTP_X_USERNAME and HTTP_X_PASSWORD fields relate to the X-Username and X-Password headers (not) sent by the client, ie. PHP sets them if it gets them with the request.
+simple auth basic reactJS
+https://jasonwatmore.com/post/2018/09/11/react-basic-http-authentication-tutorial-example
+
+
+bcrypt
+https://medium.com/boca-code/how-to-encrypt-password-in-your-react-app-before-you-send-it-to-the-api-6e10a06f0a8e
+
+https://stackoverflow.com/questions/18084595/how-to-decrypt-hash-stored-by-bcrypt
+https://www.geeksforgeeks.org/how-to-secure-hash-and-salt-for-php-passwords/
+https://codereview.stackexchange.com/questions/40073/php-authentication-security
+```
+
 ### EmailJS, Send Email Directly From Your Code
 ```
 npm install @emailjs/browser 
