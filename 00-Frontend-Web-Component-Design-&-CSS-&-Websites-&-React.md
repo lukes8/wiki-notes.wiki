@@ -1,4 +1,4 @@
-### php, hashing, bcrypt, base64, salt, session, btoa function to encrypt via base64
+### Auth, php, hashing, bcrypt, base64, salt, session, btoa function to encrypt via base64
 ```
 When Basic is used for the Authorization header, the authentication information is username:password in [Base64](https://en.wikipedia.org/wiki/Base64) encoding.
 
