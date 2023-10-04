@@ -1,3 +1,18 @@
+### How to push tag to remote, when reckon plugin complains 
+```
+Typical use case when (got from jenkins build):
+Reckoned version <tag_version> has already been released.
+
+Background/reason:
+Means that we have already newer tag version. It might be caused when we have 2 branches and 1 using 1.123 tag version
+and branch 2 using 1.0 tag version. When build branch 2 with reckon plugin then it fails with above message.
+
+First you need to create specific tag for some commit
+Then you need just push it to remote via this cmd
+
+git push origin <tag_name>
+```
+
 ### To checkout to specific tag
 ```
 git checkout tags/<tag> -b <branch>
