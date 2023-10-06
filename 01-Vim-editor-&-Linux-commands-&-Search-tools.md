@@ -1,4 +1,4 @@
-### grep command
+### grep command, regex
 ```
 In the example below, we are searching for all occurrences of the words fatal, error, and critical 
 grep 'fatal\|error\|critical' /var/log/nginx/error.log
