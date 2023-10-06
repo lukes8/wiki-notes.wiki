@@ -1,3 +1,13 @@
+### grep command
+```
+In the example below, we are searching for all occurrences of the words fatal, error, and critical 
+grep 'fatal\|error\|critical' /var/log/nginx/error.log
+
+If you use the extended regular expression, then the operator | should not be escaped, as shown below:
+
+grep -E 'fatal|error|critical' /var/log/nginx/error.log
+```
+
 ### How to move line up or down
 ```
 :m +2
