@@ -1,3 +1,20 @@
+### How to display if branch has a tag, versioning
+```
+git branch --contains tags/<tag>
+
+```
+
+### How to display all git commits, graph format, all commits from origin branches
+```
+git log origin
+
+git log --graph [branchname] 
+
+git log --graph origin/[branchname] # if your local checkout isn't up to date
+
+
+```
+
 ### How to push tag to remote, when reckon plugin complains 
 ```
 Typical use case when (got from jenkins build):
