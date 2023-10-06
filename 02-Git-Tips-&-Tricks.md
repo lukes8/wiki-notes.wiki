@@ -1,3 +1,11 @@
+### Git and reflog
+```
+git reflog origin/master
+git reflog HEAD
+
+The git reflog command is used for Git to record updates made to the tip of branches. It allows to return to commits even to the ones that are not referenced by any branch or any tag...
+```
+
 ### How to display if branch has a tag, versioning
 ```
 git branch --contains tags/<tag>
@@ -8,11 +16,15 @@ git branch --contains tags/<tag>
 ```
 git log origin
 
+git log --graph origin/master
+
 git log --graph [branchname] 
 
 git log --graph origin/[branchname] # if your local checkout isn't up to date
 
 git shortlog --no-merges --graph --abbrev-commit master..<mybranch>
+
+git log --decorate --oneline --pretty='%h refs: %d message:%s'
 
 
 ```
