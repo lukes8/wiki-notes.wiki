@@ -12,6 +12,8 @@ git log --graph [branchname]
 
 git log --graph origin/[branchname] # if your local checkout isn't up to date
 
+git shortlog --no-merges --graph --abbrev-commit master..<mybranch>
+
 
 ```
 
