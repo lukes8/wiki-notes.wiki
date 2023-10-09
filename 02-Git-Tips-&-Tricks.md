@@ -49,14 +49,16 @@ git push origin <tag_name>
 git checkout tags/<tag> -b <branch>
 ```
 
-### To display all tags ordered by date with date field
+### To display all tags or branches ordered by date with date field
 ```
 ascending order
  git tag --sort=creatordate --format="%(refname:strip=2) %09%09 %(creatordate:short)"
 
-desc order
+desc order from newest to oldest
  git tag --sort=-creatordate --format="%(refname:strip=2) %09%09 %(creatordate:short)"
 
+desc order to see branches from remote origin
+git branch --r --sort=-creatordate
 ```
 
 
