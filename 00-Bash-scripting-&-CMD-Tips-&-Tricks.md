@@ -1,3 +1,16 @@
+### Regex bash if
+```
+function fail {
+    printf '%s\n' "$1" >&2 ## Send message to stderr.
+    exit "${2-1}" ## Return a code specified by $2, or 1 by default.
+}
+
+Regex to match
+if [[ ! "$env" =~ "^(green|yellow)$" ]]; then
+     fail "env is not valid! Must have green or yellow "
+fi
+```
+
 ### Bash script, fetch git data about multiple sample apps as summary, if condition, regex, bash array, git tag
 ```
 #!/bin/bash
