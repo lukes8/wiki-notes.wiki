@@ -1,3 +1,9 @@
+### How to echo text on new lines
+```
+echo -e "Name\nAddress\nPhone Number"
+
+```
+
 ### Regex bash if
 ```
 function fail {
