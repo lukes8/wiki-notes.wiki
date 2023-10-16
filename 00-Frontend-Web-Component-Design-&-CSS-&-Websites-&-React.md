@@ -1,3 +1,35 @@
+
+### Shortcuts Visual studio Code
+```
+To remove unused imports
+shift + alt + O
+
+
+To display list of methods/fields (no matter if reactjs or php)
+CTRL + SHIFT + O
+
+To remove line
+CTRL + SHIFT + K
+
+To duplicate line
+SHIFT + ALT + arrow
+
+To move line up or down press
+ALT + arrow
+
+Bookmarks
+ctrl + alt + k ..... put bookmark on specific line
+ctrl + alt + j/l ..... toggle next occurence
+alt + shift + o ..... remove unused imports
+
+To clear all recently opened files from history
+Press Ctrl + Shift + P
+Then, within the Quick Open bar, type in >Clear Recently Opened
+
+or you can just remove it after you press CTRL + E. There is an icon for deletion
+```
+
+
 ### Auth, php, hashing, bcrypt, base64, salt, session, btoa function to encrypt via base64
 ```
 When Basic is used for the Authorization header, the authentication information is username:password in [Base64](https://en.wikipedia.org/wiki/Base64) encoding.
@@ -282,33 +314,6 @@ How to solve?
 {props.choosedOrder ? props.choosedOrder.id : null}
 or
 const [choosedOrder, setChoosedOrder] = useState({});
-```
-
-
-### Shortcuts Visual studio Code
-```
-To display list of methods/fields (no matter if reactjs or php)
-CTRL + SHIFT + O
-
-To remove line
-CTRL + SHIFT + K
-
-To duplicate line
-SHIFT + ALT + arrow
-
-To move line up or down press
-ALT + arrow
-
-Bookmarks
-ctrl + alt + k ..... put bookmark on specific line
-ctrl + alt + j/l ..... toggle next occurence
-alt + shift + o ..... remove unused imports
-
-To clear all recently opened files from history
-Press Ctrl + Shift + P
-Then, within the Quick Open bar, type in >Clear Recently Opened
-
-or you can just remove it after you press CTRL + E. There is an icon for deletion
 ```
 
 ### How to use promises, async, await
