@@ -39,6 +39,14 @@ implode("delimiter ",$arr);
 
 Exceptions
 ~~~~~~~~~
+Simple way how to trigger some exception error. This is some kind of logging that we can use
+($stmt = $this->db->prepare($sql)) or trigger_error($this->db->error, E_USER_ERROR);;
+
+The key word here is trigger_error()
+db->error is other saying mysqli->error, but db is just instance of mysqli nothing more (via PDO object)
+
+
+
     public function processRequest(string $method, ?string $id): void
     {
         try {
