@@ -1,3 +1,37 @@
+### Exceptions in PHP, 
+```
+    public function processRequest(string $method, ?string $id): void
+    {
+        try {
+            $this->processResourceRequest($method, $id);
+        } catch (Exception | ErrorException $e) {
+            /* if something fails inside try block will be catched here */
+            error_log('Exception message: ' . $e->getMessage());
+            echo json_encode([
+                "errorMessage" => 'General error (see logs for more info)',
+                // "errorCode" => 500,
+                "id" => $id,
+                "errorMessageDetails" => $e->getMessage(),
+                "errorCodeLine" => $e->getLine(),
+                "errorCode" => $e->getCode(),
+                "errorFile" => $e->getFile(),
+
+            ]);
+            return;
+        }
+    }
+
+Method processResourceRequest():
+
+$message = "green " . $sql . implode(" ", $params) . "# " . $types;
+$severity = 1;
+$filename = "file";
+$lineno = 104;
+if (true) {
+  throw new ErrorException($message, 0, $severity, $filename, $lineno);
+}
+```
+
 
 ### Shortcuts Visual studio Code
 ```
