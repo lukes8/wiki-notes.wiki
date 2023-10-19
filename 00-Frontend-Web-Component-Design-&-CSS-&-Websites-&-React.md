@@ -46,6 +46,7 @@ The key word here is trigger_error()
 db->error is other saying mysqli->error, but db is just instance of mysqli nothing more (via PDO object)
 
 
+Example how we can handle error via throwing exception and handling it via try catch block
 
     public function processRequest(string $method, ?string $id): void
     {
@@ -70,6 +71,7 @@ db->error is other saying mysqli->error, but db is just instance of mysqli nothi
 
 Method processResourceRequest():
 
+We can have this block of code to throw Exception
 $message = "green " . $sql . implode(" ", $params) . "# " . $types;
 $severity = 1;
 $filename = "file";
@@ -77,7 +79,11 @@ $lineno = 104;
 if (true) {
   throw new ErrorException($message, 0, $severity, $filename, $lineno);
 }
+
+or we can use just this simple method
+trigger_error("some error green text");;
 ```
+
 
 
 ### Shortcuts Visual studio Code
