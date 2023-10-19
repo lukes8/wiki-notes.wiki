@@ -1,5 +1,31 @@
-### Exceptions in PHP, 
+### Exceptions in PHP, array into string over implode, bind variables into stmt
 ```
+Binding variables into query stmt
+~~~~~~~~~~~
+// prepare and bind
+$stmt = $conn->prepare("INSERT INTO b4sonic (first_name) VALUES (?)");
+$stmt->bind_param("s", $firstname);
+
+// set parameters and execute
+$stmt->execute();
+
+Another solution
+~~~~
+$stmt = $mysqli->prepare("INSERT INTO CountryLanguage VALUES (?, ?, ?, ?)");
+$stmt->bind_param('sssd', $code, $language, $official, $percent);
+
+Tip:
+It depends mainly on version of PHP server as every server has some of its limitations
+
+
+Array into string
+~~~~~~~~~
+implode("delimiter ",$arr); 
+
+
+
+Exceptions
+~~~~~~~~~
     public function processRequest(string $method, ?string $id): void
     {
         try {
