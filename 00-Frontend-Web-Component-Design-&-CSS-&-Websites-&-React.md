@@ -17,6 +17,19 @@ $stmt->bind_param('sssd', $code, $language, $official, $percent);
 Tip:
 It depends mainly on version of PHP server as every server has some of its limitations
 
+Another solution since version 5.6 PHP
+~~~~
+Since PHP 5.6, you don't have to mess around with call_user_func_array() anymore.
+
+Instead of:
+
+$stmt->bind_param($param_types, $my_params_array);
+
+you can just use the [splat operator](https://lornajane.net/posts/2014/php-5-6-and-the-splat-operator), like this:
+
+$stmt->bind_param($param_types, ...$my_params_array); // exact code
+
+
 
 Array into string
 ~~~~~~~~~
