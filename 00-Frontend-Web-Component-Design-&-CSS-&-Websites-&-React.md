@@ -1,3 +1,48 @@
+### Mysqli, prepared, handling errors
+```
+You need to check both $mysqli and $statement. If they are false, you need to output $mysqli->error or $statement->error respectively.
+
+#Simple example
+
+$mysqli = new mysqli('localhost', 'buzUser', 'buzPassword');
+$q = "UPDATE foo SET bar=1";
+($statement = $mysqli->prepare($q)) or trigger_error($mysqli->error, E_USER_ERROR);
+$statement->execute() or trigger_error($statement->error, E_USER_ERROR);
+
+
+#Another good example with wrapper class for mysqli
+
+# This is part of an application
+class FuzDatabaseException extends Exception {
+}
+
+class Foo {
+  public $mysqli;
+  public function __construct(mysqli $mysqli) {
+    $this->mysqli = $mysqli;
+  }
+  public function updateBar() {
+    $q = "UPDATE foo SET bar=1";
+    $statement = $this->mysqli->prepare($q);
+    if (!$statement) {
+      throw new FuzDatabaseException($mysqli->error);
+    }
+
+    if (!$statement->execute()) {
+      throw new FuzDatabaseException($statement->error);
+    }
+  }
+}
+
+$foo = new Foo(new mysqli('localhost','buzUser','buzPassword'));
+try {
+  $foo->updateBar();
+} catch (FuzDatabaseException $e)
+  $msg = $e->getMessage();
+  // Now send warning emails, write log
+}
+```
+
 ### Exceptions in PHP, array into string over implode, bind variables into stmt
 ```
 Binding variables into query stmt
