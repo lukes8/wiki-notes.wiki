@@ -1,3 +1,53 @@
+### How to find name for helm chart, docker image container
+```
+Jenkinsfile
+@Library('jenkins-libs@release/shared-lib-1.0.0') _
+
+pipeline {
+agent { ... }
+
+environment {
+  CHART_NAME = "green-project"
+  DEPLOYMENT_NAME = "${env.CHART_NAME}-${escapedBranch()}"
+  IMAGE_NAME = "green-project" // this is then used for docker-registry hub for eg. your-docker-registry-hub/console-env/green-project:1.0.0
+
+
+}
+
+options {}
+
+parameters {}
+
+stages {
+  stage('init') {}
+  stage('build release') { steps { container('ci') { withGitKey(SECRET) { configureGitUser() && buildRelease() } } } }
+  stage('helm push') {}
+  stage('deploy release') {}
+  stage('promote to next env') {}
+
+}
+
+post { always { emailext body ... } }
+
+}
+
+def updateKrispyCommit(commit) { env.KRISTPY_GIT_COMMIT = commit }
+
+def configueGitUser(Map config = [:]) { sh "git config user.email green@green.cz" }
+```
+
+### How to find name for project that is different than project folder name, settings.gradle
+```
+settings.gradle
+rootProject.name = 'green-project'
+include "module-1"
+include "module-2"
+include "${rootProject.name}"
+
+With this you can have different naming for your project than is defined as folder name
+
+```
+
 ### Reckon gradle plugin
 ```
 Good plugin how to increase version automatically via gradle
