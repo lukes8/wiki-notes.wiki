@@ -1,3 +1,20 @@
+### How to read some build stuffs (branch name, build name, commit, hash checksum etc.) and print it out in console, CommandLineRunner, BuildPRoperties
+```
+Classes: CommandLineRunner, BuildProperties
+
+
+buildProperties.forEach(i -> { log.info("{} = {}", i.getKey(), i.getValue()) })
+
+
+Here we can set some additional properties that we want to choose to show on console
+build.gradle:
+sprintBoot {
+buildInfo { properties { 
+additional = [ 'git_branch_name': branchName, 'git_commit_id': commit ]
+ } }
+}
+```
+
 ### How to find name for helm chart, docker image container, How to define pipeline in Jenkins file, shared groovy library
 ```
 Jenkinsfile
