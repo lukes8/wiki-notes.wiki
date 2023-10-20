@@ -1,5 +1,7 @@
-### How to read some build stuffs (branch name, build name, commit, hash checksum etc.) and print it out in console, CommandLineRunner, BuildPRoperties
+### How to capture build info (branch name, build name, commit, hash checksum etc.) and print it out in console, CommandLineRunner, BuildPRoperties
 ```
+https://stackoverflow.com/questions/47283048/how-to-capture-build-info-using-gradle-and-spring-boot
+
 Classes: CommandLineRunner, BuildProperties
 
 
