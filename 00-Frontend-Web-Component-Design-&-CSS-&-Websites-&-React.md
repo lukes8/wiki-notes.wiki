@@ -511,7 +511,7 @@ Webs eshops, inspiration icons, layout (this is not advertising)
 https://www.econea.cz/
 drmax.cz
 www.klorane.com/
-
+https://jobs.tieto.cz/cs/volne-pozice/    -----> puzzle style for cards, buttons, menu
 
 ```
 
