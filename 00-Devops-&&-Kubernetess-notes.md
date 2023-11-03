@@ -1,5 +1,7 @@
-### Load balancing, service, expose
+### Load balancing, service, expose, pods
 ```
+pods are serving the requests for specific service (we have some kind of service with type Load Balancer see GCP)
+
 Load balancer - it's load balancing the traffic between pods we agreed on - for eg. we have 3 pods
 ```
 
