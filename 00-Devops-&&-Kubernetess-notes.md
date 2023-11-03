@@ -1,0 +1,26 @@
+### K8s deployment strategies, rolling update
+```
+There are a variety of deployment strategies
+when I'm releasing a new version of the application.
+I might want to actually send 50% of traffic to v1
+and 50% of traffic to v2
+or I would want actually do
+something like a rolling update,
+where I want to first create one instance of v2,
+test it, once it's fine.
+I'll reduce the number of instances of v1.
+After that I'll create a new instance of v2.
+Once it's up and running,
+I'll reduce the number of instances of v1
+and so on and so forth
+
+https://github.com/lukes8/devops-master-class/tree/master
+```
+
+### GKE - google kubernetes engine
+
+### Kubernetess
+> https://www.kubermatic.com/blog/keeping-the-state-of-apps-1-introduction-to-volume-and-volumemounts/
+>
+> KubeOne - https://github.com/kubermatic/kubeone#getting-started
+
