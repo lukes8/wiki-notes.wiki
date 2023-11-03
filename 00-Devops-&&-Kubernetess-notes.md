@@ -1,3 +1,8 @@
+### Load balancing, service, expose
+```
+Load balancer - it's load balancing the traffic between pods we agreed on - for eg. we have 3 pods
+```
+
 ### K8s deployment strategies, rolling update
 ```
 There are a variety of deployment strategies
