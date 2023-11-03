@@ -1,3 +1,8 @@
+### Containers, docker
+```
+We can run not only Docker on K8s but also another containers that are compatible with OCI that is Open Container Interface
+```
+
 ### Load balancing, service, expose, pods
 ```
 pods are serving the requests for specific service (we have some kind of service with type Load Balancer see GCP)
