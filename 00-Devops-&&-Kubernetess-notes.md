@@ -1,3 +1,9 @@
+### Why to define your desired state in YAML?
+```
+The reason why K8s is very popular is because it is declarative via yaml
+
+```
+
 ### Get events about k8s and what happens behind the scenes, rollout
 ```
 kubectl get deployments -o wide
