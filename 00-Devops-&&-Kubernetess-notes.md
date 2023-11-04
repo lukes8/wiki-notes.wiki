@@ -1,3 +1,11 @@
+### Get events about k8s and what happens behind the scenes, rollout
+```
+kubectl get deployments -o wide
+kubectl get events
+kubectl rollout history deployment/<app1>
+kubectl logs -f <pod1>
+```
+
 ### Useful links, udemy wiki about k8s
 https://github.com/lukes8/devops-master-class/tree/master/kubernetes
 
