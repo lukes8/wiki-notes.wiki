@@ -1,4 +1,6 @@
 ### Useful links, udemy wiki about k8s
+https://github.com/lukes8/devops-master-class/tree/master/kubernetes
+
 ```
 https://github.com/lukes8/devops-master-class/tree/master/kubernetes
 ```
