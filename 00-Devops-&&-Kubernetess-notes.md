@@ -1,3 +1,8 @@
+### Useful links, udemy wiki about k8s
+```
+https://github.com/lukes8/devops-master-class/tree/master/kubernetes
+```
+
 ### Containers, docker
 ```
 We can run not only Docker on K8s but also another containers that are compatible with OCI that is Open Container Interface
