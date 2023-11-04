@@ -1,6 +1,20 @@
 ### Why to define your desired state in YAML?
 ```
-The reason why K8s is very popular is because it is declarative via yaml
+The reason why K8s is very popular is because the k8s is declarative via yaml.
+
+We can use one yaml file to describe our deployment, services etc.
+
+Let's say, instead of this
+kubectl create deployment hello-world-rest-api --image=in28min/hello-world-rest-api:0.0.1.RELEASE
+kubectl expose deployment hello-world-rest-api --type=LoadBalancer --port=8080
+kubectl scale deployment hello-world-rest-api --replicas=3
+kubectl delete pod hello-world-rest-api-58ff5dd898-62l9d
+kubectl autoscale deployment hello-world-rest-api --max=10 --cpu-percent=70
+kubectl edit deployment hello-world-rest-api #minReadySeconds: 15
+kubectl set image deployment hello-world-rest-api hello-world-rest-api=in28min/hello-world-rest-api:0.0.2.RELEASE
+
+We can shortly use this
+deployment.yaml (that contains also --- service spec)
 
 ```
 
