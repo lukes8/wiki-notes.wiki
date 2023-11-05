@@ -1,3 +1,10 @@
+### Ingress, port
+```
+the fundamental unit of Kubernetes is port,
+and the port is on a node.
+A node is nothing but a virtual server
+```
+
 ### Centralized configuration as ConfigMap
 ```
 
