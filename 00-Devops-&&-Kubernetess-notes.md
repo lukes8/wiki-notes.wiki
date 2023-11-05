@@ -21,7 +21,9 @@ deployment.yaml (that contains also --- service spec)
 ### Get events about k8s and what happens behind the scenes, rollout
 ```
 kubectl get deployments -o wide
-kubectl get events
+kubectl get events --sort-by=.metadata.creationTimestamp | less
+kubectl get svc -o wide
+kubectl get all -o wide
 kubectl rollout history deployment/<app1>
 kubectl logs -f <pod1>
 ```
