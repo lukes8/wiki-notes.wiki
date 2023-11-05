@@ -1,4 +1,4 @@
-### Load balancing, service discovery
+### Load balancing, service discovery DNS
 ```
 So there are two important challenges with microservices
 which are free from Kubernetes.
