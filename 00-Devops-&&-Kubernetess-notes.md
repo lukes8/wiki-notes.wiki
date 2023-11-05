@@ -1,3 +1,10 @@
+### Load balancing, service discovery
+```
+So there are two important challenges with microservices
+which are free from Kubernetes.
+One is service discovery, the other one is load balancing.
+```
+
 ### readinessProbe, livenessProbe, health checks
 ```
 readinessProbe - checks if container is ready for requests... there are max 5 checks every 10 sec see below
