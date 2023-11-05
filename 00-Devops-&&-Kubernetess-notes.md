@@ -1,3 +1,45 @@
+### readinessProbe, livenessProbe, health checks
+```
+readinessProbe - checks if container is ready for requests... there are max 5 checks every 10 sec see below
+livenessProbe - checks if container is running in correct state (no failures, deadlock etc.)... there are max 5 checks... the container is restarted if health check fails after 5 checks
+
+template:
+    metadata:
+      labels:
+        app: currency-exchange
+    spec:
+      containers:
+      - name: currency-exchange
+        image: in28min/currency-exchange-devops
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: liveness-port
+          containerPort: 8000
+        resources: #CHANGE
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            cpu: 500m
+            memory: 1024Mi #256Mi 
+        readinessProbe:
+          httpGet:
+            path: /
+            port: liveness-port
+          failureThreshold: 5
+          periodSeconds: 10
+          initialDelaySeconds: 60
+        livenessProbe:
+          httpGet:
+            path: /
+            port: liveness-port
+          failureThreshold: 5
+          periodSeconds: 10
+          initialDelaySeconds: 60
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+```
+
 ### Cluster, sorting JSONPath, commands top, node etc.
 ```
 Prints info about statistics CPU etc for nodes on clustera (lets say we have 3 nodes)
