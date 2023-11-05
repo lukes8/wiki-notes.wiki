@@ -1,8 +1,15 @@
-### Ingress, port
+### Ingress, NorePort, port
 ```
 the fundamental unit of Kubernetes is port,
 and the port is on a node.
 A node is nothing but a virtual server
+
+kubectl get svc
+
+Ingress
+When we want to create something on top of this (NodePort see kubectl get svc)
+to route the request to the appropriate microservices
+
 ```
 
 ### Centralized configuration as ConfigMap
