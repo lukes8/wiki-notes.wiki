@@ -1,3 +1,16 @@
+### Centralized configuration as ConfigMap
+```
+
+apiVersion: v1
+data:
+  CURRENCY_EXCHANGE_SERVICE_HOST: http://currency-exchange
+kind: ConfigMap
+metadata:
+  name: currency-conversion-config-map
+  namespace: default
+
+```
+
 ### Load balancing, service discovery DNS
 ```
 So there are two important challenges with microservices
