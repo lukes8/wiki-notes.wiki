@@ -1,3 +1,14 @@
+### Cluster, sorting JSONPath, commands top, node etc.
+```
+Prints info about statistics CPU etc for nodes on clustera (lets say we have 3 nodes)
+kubectl top node
+kubectl cluster-info 
+kubectl cluster-info dump
+kubectl get svc --all-namespaces --sort-by=.metadata.name
+kubectl get svc --all-namespaces --sort-by=.spec.type
+
+```
+
 ### Why to define your desired state in YAML?
 ```
 The reason why K8s is very popular is because the k8s is declarative via yaml.
