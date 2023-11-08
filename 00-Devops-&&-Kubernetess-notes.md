@@ -5,6 +5,11 @@
 How to access to service url outside from host? How to fix it?
 https://ubuntu.com/tutorials/getting-started-with-kubernetes-ha?&_ga=2.30574521.706180682.1699442280-582855309.1699442280#5-deploy-a-sample-containerised-application
 
+Why it cannot join to node? 
+ubuntu@microk8s-vm:~$ microk8s join 10.0.2.15:25000/0c6f060d16200c6be7ceaaea0bc32f88/b3d6ede72b4c
+Contacting cluster at 10.0.2.15
+Connection failed. The joining node has the same IP (10.0.2.15) as the node we contact. (503).
+
 ```
 
 ### Ingress, NorePort, port
