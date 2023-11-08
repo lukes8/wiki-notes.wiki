@@ -15,6 +15,20 @@ snap install microk8s --classic --channel=1.23/stable
 Issue flow
 https://github.com/canonical/microk8s/issues/3225
 
+After installation multipass
+multipass launch --name microk8s-vm --mem 4G --disk 40G
+
+multipass list
+
+multipass shell microk8s-vm
+Shutdown the VM:
+
+multipass stop microk8s-vm
+Delete and cleanup the VM:
+
+multipass delete microk8s-vm
+multipass purge
+
 ```
 
 ### Ingress, NorePort, port
