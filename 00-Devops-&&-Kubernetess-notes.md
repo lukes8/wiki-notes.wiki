@@ -1,4 +1,4 @@
-### Microk8s, custom VM with linux on Windows via Multipass
+### Microk8s, custom VM with linux on Windows via Multipass, Troubleshooting
 ```
 [Multipass](https://multipass.run/) is the fastest way to create a complete Ubuntu virtual machine on Linux, Windows or macOS, and it’s a great base for using MicroK8s.
 
@@ -12,6 +12,8 @@ Connection failed. The joining node has the same IP (10.0.2.15) as the node we c
 
 snap install microk8s --classic --channel=1.23/stable
 
+Issue flow
+https://github.com/canonical/microk8s/issues/3225
 
 ```
 
