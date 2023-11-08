@@ -10,6 +10,9 @@ ubuntu@microk8s-vm:~$ microk8s join 10.0.2.15:25000/0c6f060d16200c6be7ceaaea0bc3
 Contacting cluster at 10.0.2.15
 Connection failed. The joining node has the same IP (10.0.2.15) as the node we contact. (503).
 
+snap install microk8s --classic --channel=1.23/stable
+
+
 ```
 
 ### Ingress, NorePort, port
