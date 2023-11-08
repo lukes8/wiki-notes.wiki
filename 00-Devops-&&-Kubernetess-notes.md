@@ -2,6 +2,9 @@
 ```
 [Multipass](https://multipass.run/) is the fastest way to create a complete Ubuntu virtual machine on Linux, Windows or macOS, and it’s a great base for using MicroK8s.
 
+How to access to service url outside from host? How to fix it?
+https://ubuntu.com/tutorials/getting-started-with-kubernetes-ha?&_ga=2.30574521.706180682.1699442280-582855309.1699442280#5-deploy-a-sample-containerised-application
+
 ```
 
 ### Ingress, NorePort, port
