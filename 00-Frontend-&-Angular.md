@@ -1,3 +1,12 @@
+```
+string interpolation
+
+<img src="{{ item.path }}">
+
+property binding 
+<img [src]="item.path">
+```
+
 ### To generate component without tests and within some folder
 ```
 ng generate component <green> --skip-tests
