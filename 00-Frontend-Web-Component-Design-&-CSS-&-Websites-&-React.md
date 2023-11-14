@@ -507,11 +507,12 @@ https://fontawesome.com/icons/dove?f=classic&s=solid
 Icons fb, linked in etc.
 www.ionic.io
 
-Webs eshops, inspiration icons, layout (this is not advertising)
+E-commerce, e-shop, inspiration icons, layout (this is not advertising!)
 https://www.econea.cz/
 drmax.cz
 www.klorane.com/
 https://jobs.tieto.cz/cs/volne-pozice/    -----> puzzle style for cards, buttons, menu
+https://superkvasaci.cz/
 
 ```
 
