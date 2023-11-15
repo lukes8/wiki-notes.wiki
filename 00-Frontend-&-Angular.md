@@ -1,4 +1,8 @@
 ```
+
+Request method POST (typical use case is when we call http POST request then in Network we can see two request. OPTIONS and POST)
+check whether the POST request is allowed to be sent
+
 https://getbootstrap.com/docs/3.3/components/
 
 string interpolation
