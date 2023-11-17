@@ -487,6 +487,9 @@ async function createOrder(flavor, amount) {
 
 ### Great tools, icons, images, resources by Jonas, animations
 ```
+Free symbols for bullet points, emoticons, icons, just copy paste
+https://www.i2symbol.com/facebook-emoticons
+
 Waves effect
 https://getwaves.io/
 
