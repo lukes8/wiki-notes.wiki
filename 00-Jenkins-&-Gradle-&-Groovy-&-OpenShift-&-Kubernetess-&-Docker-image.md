@@ -1,3 +1,10 @@
+### Gradle and Groovy
+```
+https://developer.okta.com/blog/2019/09/03/gradle-tutorial
+
+```
+
+
 ### How to capture build info (branch name, build name, commit, hash checksum etc.) and print it out in console, CommandLineRunner, BuildPRoperties
 ```
 https://stackoverflow.com/questions/47283048/how-to-capture-build-info-using-gradle-and-spring-boot
