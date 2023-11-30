@@ -1,3 +1,10 @@
+### CET
+```
+CET - central european time
+https://time.is/cs/UTC
+UTC - universal coordinated time (base is London)
+```
+
 ### How to make a printscreen on WIN
 ```
 win + shift + S - you can also start drawing on the image you opened
