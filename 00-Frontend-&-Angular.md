@@ -1,4 +1,9 @@
+### How to install specific version of npm package
+```
+npm install bootstrap@3.7 --save - installs package to local project
 
+npm install -g @angular/cli@16.2.6 - installs specific version of angular CLI
+```
 
 
 ### npm rimraf
