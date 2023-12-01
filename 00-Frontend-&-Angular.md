@@ -1,7 +1,20 @@
+
+
+
+### npm rimraf
+```
+It is basically linux alternative for rm -rf command
+npm install -g rimraf - package that can be used to simply remove big files for eg. node_modules
+
+```
+
 ### npm package manager, commands, What means tilda or caret before package version
 ```
+npm root - location node_modules folder where all packages are downloaded for specific project
+npm -g root - location global node_modules
 npm ls - list of local node modules installed
 npm ls -g - list of global packages 
+npm list -g --dept=0 - list only base packages with no subfolders and their next dependencies
 
 npm uses the tilde (~) and caret (^) to designate which patch and minor versions to use respectively. So if you see ~1.0.2 it means to install version 1.0.2 or the latest patch version such as 1.0.4. If you see ^1.0. 2 it means to install version 1.0. 2 or the latest minor or patch version such as 1.1.
 ```
