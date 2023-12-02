@@ -1,3 +1,35 @@
+### Spring Boot Actuator, health check
+```
+/health Endpoint
+The /health endpoint is used to check the health or state of the running application.
+
+It’s usually exercised by monitoring software to alert us if the running instance goes down or gets unhealthy for other reasons, e.g., connectivity issues with our DB, lack of disk space, etc.
+
+```
+
+```
+We could also implement our own custom health indicator, which can collect any type of custom health data specific to the application and automatically expose it through the /health endpoint:
+
+@Component("myHealthCheck")
+public class HealthCheck implements HealthIndicator {
+ 
+    @Override
+    public Health health() {
+        int errorCode = check(); // perform some specific health check
+        if (errorCode != 0) {
+            return Health.down()
+              .withDetail("Error Code", errorCode).build();
+        }
+        return Health.up().build();
+    }
+    
+    public int check() {
+    	// Our logic to check health
+    	return 0;
+    }
+}
+```
+
 ### Annotation @ConfigurationProperties("app")
 
 ```
