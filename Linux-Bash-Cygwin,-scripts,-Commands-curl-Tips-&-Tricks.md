@@ -1,6 +1,21 @@
-### Some curl commands, how to send file via curl, how to get zip file etc.
+### .htaccess file for php apache server, How to enable https and redirect our sites to https 
+```
+Example for google.com
+
+RewriteEngine on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_USER_AGENT} !(BlackBerry)
+RewriteCond %{HTTP_USER_AGENT} !(Windows\sNT\s5\.[12])
+RewriteCond %{HTTP_HOST} ^(www\.)?google.com
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L]
 
 ```
+
+### Some curl commands, how to send file via curl, how to get zip file etc.
+```
+curl -u username:password http://example.com
+
+
 $ curl -F file=@<file.mdb> <url>
 
 Get file and write it to file system
