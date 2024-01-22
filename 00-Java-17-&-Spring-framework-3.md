@@ -1,4 +1,4 @@
-exap### Java 17 and Spring 3 takeaways 
+### Java 17 and Spring 3 takeaways 
 ```
 Jackson - JSON for Java 
 we can simply remove embedded web server (tomcat) or use another one (jetty)
