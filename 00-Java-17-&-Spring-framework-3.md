@@ -10,4 +10,7 @@ Annotations for eg. @SpringBootApplication - it covers other auto-configuration 
 Jakarta namespace for Eclipse Foundation - some kind of simplification for rest of inner packages (high lvl spec)
 
 
+PostgreSQL - SQL database similar like Oracle but less expensive and has release every 3 months compared to Oracle (2-4 years probably)
+MongoDB - is NOSql database with data in JSON format
+
 ```
