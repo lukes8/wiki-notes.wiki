@@ -10,6 +10,7 @@ logs/catalina.log logs/localhost.log - everything is here when the server does n
 bin/ scripts that can be used to start or shutdown catalina/tomcat, here we can put also custom script setenv.bat to set java options before tomcat start for eg. JAVA_HOME 
 jsp pages can be put into webapps/ROOT and the page will be reloaded with new changes with no restart or rebuild of project
 unpackwar brings benefit for faster application execution and quick gui responses, less delay
+noclassdeffounderror just check war archive if everything is in place, sometimes something might be missing - some jars, classess whatever. Check against project build gradle folder 
 
 
 ```
