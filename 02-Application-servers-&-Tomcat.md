@@ -1,3 +1,19 @@
+### TODO
+```
+contextpath
+webapps/ROOT
+server.xml
+manager for deployment 
+manager and reload 
+manager needs to have setup resource in server.xml for user auth because login is depending to tomcat custom database 
+logs/catalina.log logs/localhost.log - everything is here when the server does not behave properly or not running
+bin/ scripts that can be used to start or shutdown catalina/tomcat, here we can put also custom script setenv.bat to set java options before tomcat start for eg. JAVA_HOME 
+jsp pages can be put into webapps/ROOT and the page will be reloaded with new changes with no restart or rebuild of project
+unpackwar brings benefit for faster application execution and quick gui responses, less delay
+
+
+```
+
 ### Tomcat, configuration files, server.xml, catalina.properties
 ```
 catalina.properties ... it is used to set some env variables such as DB_URL, DB_SERVICE, DB_USER, DB_PASSWORD
