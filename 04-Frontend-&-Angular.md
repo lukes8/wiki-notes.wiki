@@ -1,3 +1,17 @@
+### How to switch from different nodeJS/angular version
+```
+tool NVM
+
+npm install
+check your global ng version - in case you have different then you will see some err msg like 
+'Node.js version v12.11.0 detected.
+The Angular CLI requires a minimum Node.js version of v18.13.'
+Therefore you need to run ng cmd directly from angular CLI you installed for specific project (otherwise ng means globally)
+
+ng serve -> uses global ng within angular CLI installed %USERPROFILE%\AppData\Roaming\npm\node_modules\@angular\cli\bin
+node_modules/.bin/ng <ANY NG COMMAND> >> uses local ng 
+```
+
 ### How to install specific version of npm package
 ```
 npm install bootstrap@3.7 --save - installs package to local project
