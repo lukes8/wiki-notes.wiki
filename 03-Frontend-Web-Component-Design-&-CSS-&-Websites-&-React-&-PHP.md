@@ -1,3 +1,9 @@
+### How to pass auth token via curl
+```
+curl https://reqbin.com/echo -u "login:password"
+curl https://reqbin.com/echo -H "Authorization: Basic bG9naW46cGFzc3dvcmQ"
+```
+
 ### Mysqli, prepared, handling errors
 ```
 You need to check both $mysqli and $statement. If they are false, you need to output $mysqli->error or $statement->error respectively.
