@@ -1,3 +1,40 @@
+
+### Great tools, icons, images, resources by Jonas, animations
+```
+Free symbols for bullet points, emoticons, icons, just copy paste
+https://www.i2symbol.com/facebook-emoticons
+
+Waves effect
+https://getwaves.io/
+
+https://codingheroes.io/resources/
+
+Send email from your code (good css design)
+https://www.emailjs.com/
+
+Images
+https://unsplash.com/photos/KJzjIY_3lEY
+
+Colors and variants with naming
+https://www.eggradients.com/shades-of-green-color
+
+Fonts, icons (needs to create custom kitset)
+https://fontawesome.com/icons/dove?f=classic&s=solid
+
+Icons fb, linked in etc.
+www.ionic.io
+
+E-commerce, e-shop, inspiration icons, layout (this is not advertising!)
+https://www.econea.cz/
+drmax.cz
+www.klorane.com/
+https://jobs.tieto.cz/cs/volne-pozice/    -----> puzzle style for cards, buttons, menu
+https://superkvasaci.cz/
+https://makejvit.cz/#hodnoty
+https://www.cocuma.cz/jobs/ --> good card layout 
+```
+
+
 ### How to pass auth token via curl
 ```
 curl https://reqbin.com/echo -u "login:password"
@@ -489,40 +526,6 @@ async function createOrder(flavor, amount) {
         }
 
     }
-```
-
-### Great tools, icons, images, resources by Jonas, animations
-```
-Free symbols for bullet points, emoticons, icons, just copy paste
-https://www.i2symbol.com/facebook-emoticons
-
-Waves effect
-https://getwaves.io/
-
-https://codingheroes.io/resources/
-
-Send email from your code (good css design)
-https://www.emailjs.com/
-
-Images
-https://unsplash.com/photos/KJzjIY_3lEY
-
-Colors and variants with naming
-https://www.eggradients.com/shades-of-green-color
-
-Fonts, icons (needs to create custom kitset)
-https://fontawesome.com/icons/dove?f=classic&s=solid
-
-Icons fb, linked in etc.
-www.ionic.io
-
-E-commerce, e-shop, inspiration icons, layout (this is not advertising!)
-https://www.econea.cz/
-drmax.cz
-www.klorane.com/
-https://jobs.tieto.cz/cs/volne-pozice/    -----> puzzle style for cards, buttons, menu
-https://superkvasaci.cz/
-https://makejvit.cz/#hodnoty
 ```
 
 
