@@ -1,4 +1,4 @@
-### About BOM and dependency management
+### About BOM and dependency management, Bill of materials
 ```
 https://www.baeldung.com/spring-maven-bom
 https://github.com/eugenp/tutorials/tree/master/maven-modules/spring-bom
