@@ -1,3 +1,9 @@
+### About BOM and dependency management
+```
+https://www.baeldung.com/spring-maven-bom
+https://github.com/eugenp/tutorials/tree/master/maven-modules/spring-bom
+```
+
 Maven Useful Commands
 ---- 
 The maven goal that only makes JAR package from compiled java sources
