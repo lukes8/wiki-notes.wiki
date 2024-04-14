@@ -29,4 +29,6 @@ we can even define Load balancing from client if we expect other service have mu
 ### Flow diagram for Discovery server to client pattern 
 ![image](https://github.com/lukes8/wiki-notes/assets/31177897/9c0b8273-5b17-469b-9412-da280e8cb0d9)
 
+### Flow diagram with registry
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/f5dac802-5d0e-49c6-ae3f-1e4e66aba6ae)
 
