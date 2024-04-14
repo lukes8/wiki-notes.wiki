@@ -1,3 +1,7 @@
+### Tools
+- app.diagrams.net
+
+
 ### API Gateway, Spring Cloud
 ```
 gatekeeper that keep cloud architecture components in secure way
@@ -18,4 +22,7 @@ They can fetch information from DS registry to check with what micro services th
 we can even define Load balancing from client if we expect other service have multiple instances. If we dont provide it then WebClient cannot reach other service as it expects one service.
 
 ```
+
+Diagram 
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/91abc2df-fb44-423e-af33-357b4c1178f3)
 
