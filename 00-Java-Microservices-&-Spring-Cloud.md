@@ -23,6 +23,10 @@ we can even define Load balancing from client if we expect other service have mu
 
 ```
 
-Diagram 
+### Flow diagram for Eureka Discovery to Client architecture 
 ![image](https://github.com/lukes8/wiki-notes/assets/31177897/91abc2df-fb44-423e-af33-357b4c1178f3)
+
+### Flow diagram for Discovery server to client pattern 
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/9c0b8273-5b17-469b-9412-da280e8cb0d9)
+
 
