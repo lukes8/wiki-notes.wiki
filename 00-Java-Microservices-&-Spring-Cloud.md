@@ -1,6 +1,8 @@
 ### Tools
 - app.diagrams.net
 
+### Real example for micro service architecture, used tools, frameworks, etc.
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/33c1f5f6-91c8-449a-82a6-5e4a36daf8b9)
 
 ### API Gateway, Spring Cloud
 ```
@@ -32,5 +34,7 @@ we can even define Load balancing from client if we expect other service have mu
 ### Flow diagram with registry
 ![image](https://github.com/lukes8/wiki-notes/assets/31177897/f5dac802-5d0e-49c6-ae3f-1e4e66aba6ae)
 
-### Real example for micro service architecture, used tools, frameworks, etc.
-![image](https://github.com/lukes8/wiki-notes/assets/31177897/33c1f5f6-91c8-449a-82a6-5e4a36daf8b9)
+### KeyCloak, Realm, Auth service, Spring WebFlux instead of MVC, 
+```
+
+```
