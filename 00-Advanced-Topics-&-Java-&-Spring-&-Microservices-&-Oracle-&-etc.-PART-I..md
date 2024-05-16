@@ -13,3 +13,12 @@ https://medium.com/@mitalidesai4/solving-the-riddle-of-sql-execution-plan-in-ora
 
 WITH AS clause in SQL
 https://learnsql.com/blog/what-is-with-clause-sql/
+
+https://medium.com/javarevisited/java-records-when-why-to-use-them-ebd48de637b6
+
+https://javarevisited.substack.com/
+
+https://www.bytebase.com/blog/flyway-vs-liquibase/
+
+https://github.com/lukes8/spring-rest-security-x509-authentication
+
