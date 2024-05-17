@@ -28,4 +28,7 @@ HashSet and HashMap difference
 
 https://hakdogan26.medium.com/understanding-git-merge-vs-rebase-b1d6e4bccb1d
 
+https://medium.com/@AlexanderObregon/introduction-to-spring-aop-aspect-oriented-programming-in-java-275def80e9ca
+
+https://medium.com/javarevisited/spring-dependency-injection-demystified-part-1-proxying-7be4fa52bb6c
 
