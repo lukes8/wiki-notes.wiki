@@ -22,3 +22,10 @@ https://www.bytebase.com/blog/flyway-vs-liquibase/
 
 https://github.com/lukes8/spring-rest-security-x509-authentication
 
+https://www.baeldung.com/java-hashcode
+
+HashSet and HashMap difference
+
+https://hakdogan26.medium.com/understanding-git-merge-vs-rebase-b1d6e4bccb1d
+
+
