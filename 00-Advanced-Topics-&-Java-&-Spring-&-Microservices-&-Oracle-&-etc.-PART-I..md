@@ -32,3 +32,4 @@ https://medium.com/@AlexanderObregon/introduction-to-spring-aop-aspect-oriented-
 
 https://medium.com/javarevisited/spring-dependency-injection-demystified-part-1-proxying-7be4fa52bb6c
 
+https://anywhere.epam.com/en/blog/senior-java-developer-interview-questions
