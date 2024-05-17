@@ -1,3 +1,9 @@
+### Git rebase
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/a11b82b2-d716-4bf5-a6b6-b019485db432)
+
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/7e330243-491f-441d-b5fd-cdb44e41e6f7)
+
+
 ### Git and reflog
 ```
 git reflog origin/master
