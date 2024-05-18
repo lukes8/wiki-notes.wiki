@@ -42,3 +42,10 @@ time complexity + memory
 
 ![image](https://github.com/lukes8/wiki-notes/assets/31177897/830a169b-161b-4d2d-99bf-67117fe982c8)
 
+https://www.toptal.com/algorithms/interview-questions
+
+https://www.fullstack.cafe/blog/senior-java-developer-interview-questions
+
+https://www.freecodecamp.org/news/sorting-algorithms-explained-with-examples-in-python-java-and-c/
+
+https://www.sortvisualizer.com/mergesort/
