@@ -36,3 +36,7 @@ https://anywhere.epam.com/en/blog/senior-java-developer-interview-questions
 
 https://www.fullstack.cafe/blog/senior-java-developer-interview-questions
 
+time complexity + memory
+
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/1e937789-7ca4-4266-b4bd-4f1611c96731)
+
