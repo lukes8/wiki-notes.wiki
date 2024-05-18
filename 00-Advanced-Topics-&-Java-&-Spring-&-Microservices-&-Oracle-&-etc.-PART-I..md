@@ -40,3 +40,5 @@ time complexity + memory
 
 ![image](https://github.com/lukes8/wiki-notes/assets/31177897/1e937789-7ca4-4266-b4bd-4f1611c96731)
 
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/830a169b-161b-4d2d-99bf-67117fe982c8)
+
