@@ -1,3 +1,50 @@
+### Micrometer, application insights, metrics, performance, prometheus, 
+```
+show me a few examples in bullets when Bob can use micrometer for spring microservice app?
+
+Request Metrics:
+
+Bob can use Micrometer to measure the number of incoming HTTP requests, response times, and error rates for each endpoint in his microservice.
+He can track metrics like the number of successful requests, client errors (4xx), server errors (5xx), etc.
+Database Performance:
+
+Bob can monitor database interactions within his microservice, measuring the number of database queries executed, their execution times, and any potential bottlenecks.
+He can track metrics such as database connection pool usage, query throughput, and cache hit rates.
+
+Service Health:
+
+Micrometer can help Bob monitor the health of his microservice by measuring metrics like CPU and memory usage, garbage collection times, and thread pool utilization.
+He can set up alerts based on predefined thresholds to detect abnormal behavior and potential issues.
+
+External Service Integration:
+
+If Bob's microservice interacts with external services (e.g., third-party APIs), he can measure the latency and success rates of these interactions using Micrometer.
+Tracking metrics for external service dependencies helps Bob identify performance bottlenecks and potential failures.
+
+Custom Business Metrics:
+
+Bob can define custom metrics specific to his application's business logic and key performance indicators (KPIs) using Micrometer.
+For example, he can measure the number of orders processed per minute, the average order value, or customer retention rates.
+
+Cache Performance:
+
+If Bob's microservice utilizes caching mechanisms (e.g., Redis, Memcached), he can monitor cache hit rates, eviction rates, and the overall effectiveness of caching using Micrometer.
+Tracking cache performance metrics helps Bob optimize cache configurations and improve application performance.
+
+Concurrency and Threading:
+
+Micrometer enables Bob to measure concurrency-related metrics, such as the number of active threads, thread pool queue sizes, and thread contention.
+Monitoring these metrics helps Bob understand his microservice's concurrency behavior and identify potential scalability issues.
+
+Scheduled Task Metrics:
+
+If Bob's microservice includes scheduled background tasks (e.g., cron jobs, batch processing), he can measure the execution times and frequencies of these tasks using Micrometer.
+Monitoring scheduled task metrics helps Bob ensure timely and reliable execution of critical background processes.
+By incorporating Micrometer into his Spring microservice application, Bob gains valuable insights into its performance, health, and behavior. Micrometer's flexible and extensible nature allows Bob to monitor various aspects of his microserv
+
+```
+
+
 ### Proxy objects, AOP, interceptors, reduce cross cutting concerns with AOP or next annotations
 ```
 
