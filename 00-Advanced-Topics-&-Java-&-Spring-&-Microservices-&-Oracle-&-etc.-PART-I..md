@@ -49,3 +49,7 @@ https://www.fullstack.cafe/blog/senior-java-developer-interview-questions
 https://www.freecodecamp.org/news/sorting-algorithms-explained-with-examples-in-python-java-and-c/
 
 https://www.sortvisualizer.com/mergesort/
+
+linked list
+https://gist.github.com/dineshrajpurohit/ca64124816c2428c4d09
+
