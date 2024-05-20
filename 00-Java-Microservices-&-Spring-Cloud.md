@@ -1,5 +1,7 @@
-### Proxy objects, AOP, interceptors 
+### Proxy objects, AOP, interceptors, reduce cross cutting concerns with AOP or next annotations
 ```
+
+Cross cutting concerns - when we need to duplicate more non related business code - logging, security, transaction - then it leads to cross cutting concerns. To reduce them we need to simplify Bob live with AOP or next annotations 
 
 
 2. Service Class with @Transactional
