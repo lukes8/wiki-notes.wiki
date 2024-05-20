@@ -1,3 +1,63 @@
+### Custom metrics with Micrometer and SPring actuator
+```
+Example Story:
+1. Define Custom Metric:
+Bob wants to monitor the number of orders processed by his e-commerce application. To achieve this, he creates a custom metric named orders.processed.
+
+java
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class OrderService {
+
+    private final Counter ordersProcessedCounter;
+
+    @Autowired
+    public OrderService(MeterRegistry meterRegistry) {
+        this.ordersProcessedCounter = meterRegistry.counter("orders.processed");
+    }
+
+    public void processOrder(Order order) {
+        // Process the order logic
+        // Increment the orders processed counter
+        ordersProcessedCounter.increment();
+    }
+}
+In this example, Bob injects MeterRegistry into his OrderService to create a Counter metric named orders.processed. Whenever an order is processed, the processOrder method is called, and the counter is incremented.
+
+2. Configure Actuator Endpoint:
+Bob wants to expose the orders.processed metric through the Spring Boot Actuator endpoints.
+
+properties
+# application.properties
+management.endpoints.web.exposure.include=metrics
+3. Access Metric Endpoint:
+With the Actuator endpoint configured, Bob can now access the orders.processed metric data via the /actuator/metrics/orders.processed endpoint.
+
+http
+GET /actuator/metrics/orders.processed HTTP/1.1
+Host: localhost:8080
+4. Example Endpoint Response:
+When Bob accesses the /actuator/metrics/orders.processed endpoint, he receives a JSON response containing the orders.processed metric data.
+
+json
+{
+  "name": "orders.processed",
+  "description": null,
+  "baseUnit": "none",
+  "measurements": [
+    {
+      "statistic": "COUNT",
+      "value": 42.0
+    }
+  ],
+  "availableTags": []
+}
+```
+
 ### Micrometer, application insights, metrics, performance, prometheus, 
 ```
 show me a few examples in bullets when Bob can use micrometer for spring microservice app?
