@@ -1,3 +1,103 @@
+### Proxy objects, AOP, interceptors 
+```
+
+
+2. Service Class with @Transactional
+Next, the service class method is annotated with @Transactional.
+
+Service Class
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class OrderService {
+
+    @Autowired
+    private OrderRepository orderRepository;
+
+    @Autowired
+    private PaymentService paymentService;
+
+    @Transactional
+    public void placeOrder(Order order, Payment payment) {
+        orderRepository.save(order);
+        paymentService.processPayment(payment);
+    }
+}
+3. Proxy Creation
+When the Spring context is initialized, Spring creates a proxy for any bean that has methods annotated with @Transactional. This proxy wraps the original bean.
+
+JDK Dynamic Proxy: If the bean implements one or more interfaces, Spring uses JDK dynamic proxy.
+CGLIB Proxy: If the bean does not implement any interfaces, Spring uses CGLIB to create a subclass proxy.
+
+
+4. Intercepting Method Calls
+When a method annotated with @Transactional is called, the call is intercepted by the proxy. Here’s a simplified flow of what happens under the hood:
+
+Method Call: The client calls orderService.placeOrder(order, payment).
+Proxy Interception: The proxy intercepts the call to placeOrder.
+Transaction Interceptor: The proxy delegates the call to a TransactionInterceptor.
+Transaction Interceptor
+
+
+public class TransactionInterceptor extends TransactionAspectSupport implements MethodInterceptor {
+
+    @Override
+    public Object invoke(MethodInvocation invocation) throws Throwable {
+        // Get transaction attribute (e.g., @Transactional metadata)
+        TransactionAttribute txAttr = getTransactionAttributeSource().getTransactionAttribute(method, targetClass);
+        // Get the transaction manager
+        PlatformTransactionManager tm = determineTransactionManager(txAttr);
+        
+        TransactionInfo txInfo = createTransactionIfNecessary(tm, txAttr, joinpointIdentification);
+        Object retVal = null;
+        try {
+            // Proceed with the actual method call
+            retVal = invocation.proceed();
+        } catch (Throwable ex) {
+            // Handle rollback if necessary
+            completeTransactionAfterThrowing(txInfo, ex);
+            throw ex;
+        } finally {
+            // Commit or rollback the transaction
+            cleanupTransactionInfo(txInfo);
+        }
+        return retVal;
+    }
+}
+5. Transaction Management
+Begin Transaction: The TransactionInterceptor begins a new transaction before the method execution if required.
+Method Execution: The actual method (placeOrder) is called.
+Commit/Rollback: After the method execution, the transaction is committed. If an exception occurs, the transaction is rolled back.
+Example in Action
+Here’s how the process looks in code form:
+
+Client Code
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+public class Main {
+    public static void main(String[] args) {
+        ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+        OrderService orderService = context.getBean(OrderService.class);
+        orderService.placeOrder(new Order(), new Payment());
+    }
+}
+
+
+Proxy intercepts the call to placeOrder
+TransactionInterceptor starts a transaction
+OrderRepository.save(order) is called
+PaymentService.processPayment(payment) is called
+TransactionInterceptor commits the transaction
+
+
+By understanding this flow, Bob can see how Spring's @Transactional annotation leverages proxy objects to manage transactions seamlessly, allowing developers to focus on business logic while Spring handles the complexities of transaction management.
+
+```
+
 ### Tools
 - app.diagrams.net
 
