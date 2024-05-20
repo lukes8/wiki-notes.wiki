@@ -53,3 +53,4 @@ https://www.sortvisualizer.com/mergesort/
 linked list
 https://gist.github.com/dineshrajpurohit/ca64124816c2428c4d09
 
+https://medium.com/@basecs101/comparing-arraylist-and-linkedlist-in-java-latest-2b133b29489f
