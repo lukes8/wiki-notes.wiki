@@ -1,3 +1,35 @@
+
+
+### Messaging Strategies in Event-Driven Microservices, Characteristics of Events as Messages
+
+
+Message Brokers:
+
+Role: Middleware that facilitates the exchange of messages/events between services. Examples include RabbitMQ, Apache Kafka, Amazon SQS, and Google Pub/Sub.
+Event Producers and Consumers:
+
+Producer: A service that generates and publishes events to a message broker.
+Consumer: A service that subscribes to events from a message broker and processes them.
+Communication Patterns:
+
+Publish-Subscribe (Pub/Sub): Producers publish events to a topic, and multiple consumers can subscribe to that topic to receive the events.
+Message Queues: Producers send events to a queue, and consumers pull events from the queue, often used in point-to-point communication.
+Characteristics of Events as Messages
+Decoupling:
+
+Services are loosely coupled because they do not need to know about each other's existence. They interact through the events they produce and consume.
+Scalability:
+
+Consumers can be scaled horizontally to handle varying loads of events, ensuring the system can handle high volumes of messages.
+Fault Tolerance:
+
+Message brokers often provide mechanisms like retries, dead-letter queues (DLQ), and message persistence to ensure reliable event delivery and processing.
+Eventual Consistency:
+
+Services achieve eventual consistency by processing events asynchronously, which may lead to eventual data synchronization across the system.
+
+
+
 ### Show me in simple bullets what libraries and strategies that can be used to implement event driven micro services
 
 Libraries:
