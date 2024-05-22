@@ -55,5 +55,9 @@ https://gist.github.com/dineshrajpurohit/ca64124816c2428c4d09
 
 https://medium.com/@basecs101/comparing-arraylist-and-linkedlist-in-java-latest-2b133b29489f
 
-great explained https://dionarodrigues.dev/blog/observer-and-pub-sub-patterns-for-reactive-behaviours-in-javascript
+great explained patterns Observer and Pub-Sub
+https://dionarodrigues.dev/blog/observer-and-pub-sub-patterns-for-reactive-behaviours-in-javascript
 ![image](https://github.com/lukes8/wiki-notes/assets/31177897/42fa2310-43aa-4b04-a452-99a946287b76)
+
+best practices in java
+https://howtodoinjava.com/java-best-practices/
