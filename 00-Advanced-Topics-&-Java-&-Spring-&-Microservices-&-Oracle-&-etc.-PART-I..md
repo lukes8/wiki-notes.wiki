@@ -61,3 +61,7 @@ https://dionarodrigues.dev/blog/observer-and-pub-sub-patterns-for-reactive-behav
 
 best practices in java
 https://howtodoinjava.com/java-best-practices/
+
+benchmarking of performance with HashMap and iterating
+https://howtodoinjava.com/java/collections/hashmap/performance-comparison-of-different-ways-to-iterate-over-hashmap/
+
