@@ -65,3 +65,6 @@ https://howtodoinjava.com/java-best-practices/
 benchmarking of performance with HashMap and iterating
 https://howtodoinjava.com/java/collections/hashmap/performance-comparison-of-different-ways-to-iterate-over-hashmap/
 
+
+https://medium.com/@bdamianchamel/relationships-in-spring-data-jpa-7c5ceaf05f29
+
