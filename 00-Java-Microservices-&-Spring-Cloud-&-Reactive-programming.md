@@ -1,3 +1,39 @@
+
+### Drawbacks of Reactive Programming non-blocking async WebClient vs synchronized approach with Feign client 
+```
+Complexity:
+
+Reactive programming introduces a learning curve, especially for developers unfamiliar with functional programming concepts or reactive frameworks like Project Reactor. Writing and debugging reactive code may be more challenging compared to imperative or blocking code.
+Debugging and Profiling:
+
+Debugging reactive code can be more complex due to the asynchronous and non-linear nature of reactive streams. Tools for debugging and profiling reactive applications may not be as mature or readily available compared to traditional blocking applications.
+Overhead:
+
+Reactive programming introduces additional overhead, both in terms of performance and memory usage, due to the need for maintaining reactive streams, event loops, and managing asynchronous operations. In some cases, this overhead may outweigh the benefits, especially for simpler applications.
+Resource Consumption:
+
+While reactive programming can improve resource utilization by reducing thread usage, it may still consume significant CPU and memory resources, especially in scenarios with high-concurrency or long-running operations.
+Integration Complexity:
+
+Integrating reactive components with existing synchronous or blocking systems can be complex and may require additional effort, especially when dealing with legacy codebases or third-party libraries that are not reactive.
+When to Use Feign Client Instead of Reactive Programming:
+Synchronous Communication:
+
+If your application primarily relies on synchronous communication with external services or APIs and does not have strict requirements for non-blocking or asynchronous processing, Feign client may be a more straightforward and suitable choice.
+Blocking Operations:
+
+In scenarios where your application performs mostly CPU-bound operations or short-lived tasks that do not benefit significantly from non-blocking processing, using Feign client with traditional blocking I/O may be sufficient and more straightforward to implement.
+Familiarity and Expertise:
+
+If your development team is more familiar with traditional blocking paradigms and lacks experience with reactive programming, using Feign client may lead to faster development, easier maintenance, and fewer learning curve challenges.
+Resource Constraints:
+
+In resource-constrained environments where memory or CPU usage needs to be tightly controlled, using Feign client with blocking I/O may be preferable to avoid the overhead associated with reactive frameworks and event-driven architectures.
+Conclusion:
+While reactive programming offers significant advantages in terms of non-blocking performance, scalability, and responsiveness, it's essential to carefully consider its potential drawbacks and suitability for your specific use case. Feign client remains a viable option for scenarios where simplicity, familiarity, and synchronous communication with external services are more important than the benefits offered by reactive programming. Ultimately, the choice between reactive programming and Feign client should be based on factors such as application requirements, development team expertise, and resource constraints.
+```
+
+
 ### Custom metrics with Micrometer and SPring actuator
 ```
 Example Story:
