@@ -23,6 +23,135 @@ Hibernate is direct implementation of JPA. This maps object to relevant tables a
 
 ```
 
+### Streams, cursor, open database connection when fetching, optimize performance and memory, resultSet, batch, detached entities, persistence context, entity manager
+```
+Yes, that's correct! Streaming in the context of database access indeed works similarly to using a cursor in PL/SQL or iterating over a ResultSet in JDBC. Let's break this down further:
+
+Streaming Explained
+When you use streaming in Spring Data JPA or any similar framework, it is akin to opening a cursor on the database. This cursor allows you to fetch and process rows one by one, rather than loading all the data into memory at once. This approach is memory-efficient and can handle large datasets effectively.
+
+How Streaming Works
+Open Cursor: When the stream is created, a cursor is opened on the database.
+Fetch Data: As you iterate over the stream, the cursor fetches the rows from the database one by one or in small chunks.
+Process Rows: Each row is processed sequentially.
+Close Cursor: The cursor is closed when the stream is closed, typically using a try-with-resources block.
+Example of Streaming with Spring Data JPA
+Repository Interface
+Define a method in your repository to stream data:
+
+java
+Zkopírovat kód
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+import java.util.stream.Stream;
+
+public interface OrderRepository extends CrudRepository<Order, Long> {
+
+    @Query("SELECT o FROM Order o")
+    Stream<Order> streamAllOrders();
+}
+Service Layer
+In the service layer, process the stream with periodic flushing and clearing of the persistence context:
+
+java
+Zkopírovat kód
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import java.util.stream.Stream;
+
+@Service
+public class OrderService {
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    @Autowired
+    private OrderRepository orderRepository;
+
+    @Transactional(readOnly = true)
+    public void processOrdersInStream() {
+        try (Stream<Order> orderStream = orderRepository.streamAllOrders()) {
+            int batchSize = 20;
+            int count = 0;
+
+            for (Order order : (Iterable<Order>) orderStream::iterator) {
+                // Process each order
+                processOrder(order);
+
+                entityManager.detach(order); // Detach entity to free memory
+                count++;
+
+                if (count % batchSize == 0) {
+                    entityManager.flush();
+                    entityManager.clear();
+                }
+            }
+
+            // Final flush and clear for any remaining entities
+            entityManager.flush();
+            entityManager.clear();
+        }
+    }
+
+    private void processOrder(Order order) {
+        // Implement your order processing logic here
+    }
+}
+Comparison to PL/SQL Cursor
+In PL/SQL, you might have a procedure like this to iterate over a cursor:
+
+plsql
+Zkopírovat kód
+DECLARE
+    CURSOR order_cursor IS SELECT * FROM orders;
+    order_record orders%ROWTYPE;
+BEGIN
+    OPEN order_cursor;
+    LOOP
+        FETCH order_cursor INTO order_record;
+        EXIT WHEN order_cursor%NOTFOUND;
+        -- Process each order_record here
+    END LOOP;
+    CLOSE order_cursor;
+END;
+Comparison to JDBC ResultSet
+Using JDBC, you might iterate over a ResultSet like this:
+
+java
+Zkopírovat kód
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class JdbcExample {
+    public static void main(String[] args) throws Exception {
+        Connection connection = DriverManager.getConnection("jdbc:your_database_url");
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery("SELECT * FROM orders");
+
+        while (resultSet.next()) {
+            // Process each row
+            Long id = resultSet.getLong("id");
+            String description = resultSet.getString("description");
+            // Further processing
+        }
+
+        resultSet.close();
+        statement.close();
+        connection.close();
+    }
+}
+Key Points
+Efficiency: Streaming fetches data as needed, reducing memory consumption.
+Resource Management: Using a try-with-resources block ensures that the cursor is closed properly, releasing database resources.
+Batch Processing: Combining streaming with batch processing (periodic flushing and clearing of the persistence context) optimizes both performance and memory usage.
+```
+
 ### Hibernate, relations, oneToMany, manyToOne, manyToMany, mappedBy
 ```
 Yes, in the case of OneToMany and ManyToOne relationships, no join table is created. However, when dealing with ManyToMany relationships, JPA/Hibernate typically creates a join table to manage the associations between the two entities.
