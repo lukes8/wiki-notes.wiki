@@ -23,6 +23,102 @@ Hibernate is direct implementation of JPA. This maps object to relevant tables a
 
 ```
 
+### Two approaches how to read bulk of data, filechannel, nio, bufferedreader, bytes array
+```
+Endpoint using FileChannel:
+java
+Zkopírovat kód
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@RestController
+public class FileChannelReaderController {
+
+    @GetMapping("/readDataUsingFileChannel")
+    public ResponseEntity<List<String>> readDataUsingFileChannel() throws IOException {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        // Define the file path
+        String filePath = "path/to/large/file";
+
+        // Open a file channel for reading
+        try (FileChannel channel = FileChannel.open(Paths.get(filePath), StandardOpenOption.READ)) {
+            // Define buffer size
+            int bufferSize = 1024; // 1 KB buffer size
+            ByteBuffer buffer = ByteBuffer.allocate(bufferSize);
+            StringBuilder result = new StringBuilder();
+            while (channel.read(buffer) != -1) {
+                buffer.flip(); // Prepare buffer for reading
+                while (buffer.hasRemaining()) {
+                    char c = (char) buffer.get();
+                    result.append(c); // Process each character
+                }
+                buffer.clear(); // Prepare buffer for writing
+            }
+
+            // Convert result to list of strings (assuming each line represents a string)
+            List<String> resultList = result.toString().lines().collect(Collectors.toList());
+
+            return ResponseEntity.ok()
+                    .headers(headers)
+                    .body(resultList);
+        }
+    }
+}
+Endpoint using classic way with byte arrays:
+java
+Zkopírovat kód
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+@RestController
+public class ClassicReaderController {
+
+    @GetMapping("/readDataPeriodically")
+    public ResponseEntity<List<String>> readDataPeriodically() throws IOException {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        // Define the file path
+        String filePath = "path/to/large/file";
+
+        // Open the file for reading
+        List<String> resultList = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                resultList.add(line);
+            }
+        }
+
+        return ResponseEntity.ok()
+                .headers(headers)
+                .body(resultList);
+    }
+}
+```
+
 ### Streams, cursor, open database connection when fetching, optimize performance and memory, resultSet, batch, detached entities, persistence context, entity manager
 ```
 Yes, that's correct! Streaming in the context of database access indeed works similarly to using a cursor in PL/SQL or iterating over a ResultSet in JDBC. Let's break this down further:
