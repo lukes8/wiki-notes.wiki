@@ -1,3 +1,25 @@
+### JPA, hibernate, persistence context, detached entity, cannot fetch data as entity is in detached state
+```
+When we have detached or shared exceptions from JPA hibernate then we should take care about persistence context. Simply way is to call clear() in order to start from zero. Here is short story where lets assume that in createOrder method is called for orderItem entity entityManager.detach(orderItem). Afterwards Bob is not able to fetch data via method query findByOrderId as persistence context is dirty. We need to fetch entities as new instances after clear() or we need to merge old detached entity to keep it in persistence context again - re-attaching.
+
+
+// Method that calls createOrder and fetches order items by order ID
+public void processOrder() {
+    // Create an order item
+    OrderItem orderItem = // create order item
+    
+    // Call createOrder method to create an order
+    Order savedOrder = createOrder(orderItem);
+    
+    // Fetch order items associated with the saved order
+    entityManager.clear(); // Clear the persistence context
+    List<OrderItem> orderItems = orderItemRepository.findByOrderId(savedOrder.getId());
+}
+In this example, after creating the order and its associated items, we clear the persistence context using entityManager.clear(). This ensures that any previously detached entities are no longer managed, and subsequent queries will fetch new managed instances of the entities from the database.
+
+
+```
+
 ### Circular dependency, bidirectional relation, infinitive recursion
 ```
 ok then what if we dont include Exclude annotation for lombok and circular dependency occurs. Show me generated equals or hashcode how might looks like
