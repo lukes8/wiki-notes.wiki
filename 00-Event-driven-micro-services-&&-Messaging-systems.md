@@ -1,3 +1,18 @@
+### Bob story, event sourcing
+```
+Yes, you're correct! The @StreamListener annotation in the code line @StreamListener(DynamoDBStreamHandler.INPUT) is indeed related to event sourcing.
+
+Event Sourcing in Simple Terms
+Event sourcing is a pattern used in software design where the state of an application is determined by a sequence of events rather than the current state of data. In other words, instead of directly modifying the state of an object or system, every change to the state is captured as an event. These events are then stored in a log, allowing the system to reconstruct its state by replaying the events in the log.
+
+How @StreamListener Relates to Event Sourcing
+In the context of the Spring Cloud Stream framework (which is likely used in Bob's microservices architecture), the @StreamListener annotation is used to define methods that will be invoked when messages are received from a message broker, such as Apache Kafka or AWS Kinesis.
+
+In Bob's story, the @StreamListener(DynamoDBStreamHandler.INPUT) annotation marks a method in the DynamoDBStreamHandler class as a listener for messages received from a DynamoDB Stream. When new events (such as user registrations) occur and are stored in DynamoDB, they are streamed as messages to the method annotated with @StreamListener, enabling the application to react to these events in real-time.
+
+So, in essence, the @StreamListener annotation, combined with the DynamoDB Stream, allows Bob's system to implement event sourcing by reacting to and processing events as they occur, ensuring that the application state is determined by a sequence of events captured in the stream.
+```
+
 ### CQRS, event store, event sourcing, dynamoDB, Bob story
 ```
 In the context of Spring Cloud Stream and Bob's architecture, the @StreamListener annotation acts as a subscriber to a message broker. In this case, DynamoDB Streams serves as the message broker, and events stored in DynamoDB are akin to messages.
