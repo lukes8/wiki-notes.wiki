@@ -1,3 +1,17 @@
+### CQRS, event store, event sourcing, dynamoDB, Bob story
+```
+In the context of Spring Cloud Stream and Bob's architecture, the @StreamListener annotation acts as a subscriber to a message broker. In this case, DynamoDB Streams serves as the message broker, and events stored in DynamoDB are akin to messages.
+
+Here's how it works:
+
+Events as Messages: Events generated within the system (such as user registrations) are treated as messages.
+
+DynamoDB as Message Broker: DynamoDB Streams acts as the message broker. It captures changes to data in DynamoDB tables and streams these changes as events.
+
+@StreamListener as Subscriber: The @StreamListener annotation marks a method in Bob's microservice as a subscriber to the DynamoDB Stream. When new events occur and are stored in DynamoDB, they are propagated to the DynamoDB Stream, and the @StreamListener-annotated method is invoked to process these events.
+
+By treating events as messages and leveraging DynamoDB Streams as a message broker, Bob's microservices architecture achieves real-time event processing and enables event-driven communication between microservices. This approach ensures loose coupling between services and allows for scalable, resilient, and responsive systems.
+```
 
 
 ### Messaging Strategies in Event-Driven Microservices, Characteristics of Events as Messages
