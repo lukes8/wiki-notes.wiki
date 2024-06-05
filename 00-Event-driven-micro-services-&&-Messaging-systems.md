@@ -1,3 +1,38 @@
+### Bob story
+```
+Bob's Story: Implementing a New User Registration and Auditing in a Spring Microservices ERP System
+Background
+Bob is the lead developer at EnterpriseFlow, an ERP system comprising various microservices, each responsible for different business functions. The ERP system uses CQRS and event-driven architecture, with DynamoDB as the event store and PostgreSQL for both the read model and audit log databases.
+
+Adding a New User and Saving an Audit Log with Spring Microservices
+Microservices Involved
+User Service: Handles user registration and management.
+Event Processor Service: Processes events from DynamoDB, updates the read model, and saves audit logs.
+Audit Service: Manages audit logs in PostgreSQL.
+Step-by-Step Workflow
+
+Summary
+Bob successfully added a new user to the ERP system using Spring microservices with CQRS and event-driven architecture:
+
+Command Side (User Service):
+
+Processes the user registration command and stores the UserRegistered event in DynamoDB.
+Event Store (DynamoDB):
+
+Stores the UserRegistered event and triggers a DynamoDB Stream.
+Event Processor Service:
+
+Listens to DynamoDB Streams, processes the event, updates the PostgreSQL read model, and triggers the Audit Service.
+Read Model (PostgreSQL):
+
+Stores the user data for fast querying and reporting.
+Audit Service:
+
+Receives the audit log and stores it in a PostgreSQL database.
+This architecture ensures scalability, maintainability, and efficiency in handling user registrations and subsequent actions in the ERP system.
+
+```
+
 ### Bob story, event sourcing
 ```
 Yes, you're correct! The @StreamListener annotation in the code line @StreamListener(DynamoDBStreamHandler.INPUT) is indeed related to event sourcing.
