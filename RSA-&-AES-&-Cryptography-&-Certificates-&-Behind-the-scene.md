@@ -1,20 +1,52 @@
-### What is checksum, hash code, base64
+### What is checksum, hash code, base64, differences, encryption, 
 ```
 Checksums:
-
 Used for detecting errors or ensuring data integrity during transmission or storage.
 Calculated using simple algorithms to quickly verify that the data has not been corrupted or tampered with during transit.
 Help detect errors but don't provide guarantees against intentional tampering by an attacker.
-Hash Codes:
 
+Hash Codes:
 Used for a broader range of security and integrity purposes, including data integrity verification, digital signatures, password hashing, and data indexing.
 Generated using cryptographic hash functions, offering stronger guarantees of data integrity and security.
 Possess cryptographic properties such as collision resistance and the avalanche effect, making them suitable for sensitive applications where data integrity and security are paramount.
-Base64:
 
+Hashing:
+One-way process that converts input data into a fixed-size hash value using a hash function.
+The output of a hash function is typically a fixed size, regardless of the size of the input data.
+Cannot be reversed to obtain the original input data.
+Designed for data integrity verification, password hashing, and digital signatures.
+Examples of hashing algorithms include SHA-256, SHA-512, MD5 (Message Digest Algorithm 5), and bcrypt.
+Base64:
 Used for encoding binary data into printable ASCII characters.
 Converts binary data into a format that is safe for transmission over text-based protocols or for storage in text-based formats like XML or JSON.
 Does not provide any cryptographic properties; it's purely a representation format for binary data.
+
+
+Encryption:
+Reversible process that transforms plaintext data into ciphertext using an encryption algorithm and a key.
+The ciphertext can be decrypted back into the original plaintext using the appropriate decryption key.
+Designed to protect the confidentiality of data during transmission or storage.
+Examples of encryption algorithms include AES (Advanced Encryption Standard), RSA, and Triple DES (Data Encryption Standard).
+
+
+
+```
+
+### Common Hashing Methods, Common Encryption Methods
+```
+Common Hashing Methods for Certificate Signature:
+SHA-256 (Secure Hash Algorithm 256-bit)
+SHA-512 (Secure Hash Algorithm 512-bit)
+MD5 (Message Digest Algorithm 5)
+SHA-1 (Secure Hash Algorithm 1) - Deprecated due to vulnerabilities
+
+Common Encryption Methods for Certificate Signature:
+RSA (Rivest-Shamir-Adleman)
+DSA (Digital Signature Algorithm)
+ECDSA (Elliptic Curve Digital Signature Algorithm)
+ECDH (Elliptic Curve Diffie-Hellman)
+AES (Advanced Encryption Standard) - Often used for symmetric encryption alongside asymmetric algorithms for key exchange and digital signatures.
+
 ```
 
 ### How X.509 works, certificates, story 
