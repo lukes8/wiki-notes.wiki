@@ -1,3 +1,22 @@
+### What is checksum, hash code, base64
+```
+Checksums:
+
+Used for detecting errors or ensuring data integrity during transmission or storage.
+Calculated using simple algorithms to quickly verify that the data has not been corrupted or tampered with during transit.
+Help detect errors but don't provide guarantees against intentional tampering by an attacker.
+Hash Codes:
+
+Used for a broader range of security and integrity purposes, including data integrity verification, digital signatures, password hashing, and data indexing.
+Generated using cryptographic hash functions, offering stronger guarantees of data integrity and security.
+Possess cryptographic properties such as collision resistance and the avalanche effect, making them suitable for sensitive applications where data integrity and security are paramount.
+Base64:
+
+Used for encoding binary data into printable ASCII characters.
+Converts binary data into a format that is safe for transmission over text-based protocols or for storage in text-based formats like XML or JSON.
+Does not provide any cryptographic properties; it's purely a representation format for binary data.
+```
+
 ### How X.509 works, certificates, story 
 ```
 Questions on Bob and Polly story around X.509
