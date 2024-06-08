@@ -1,3 +1,18 @@
+### How JWT token looks like, base64, #signature
+```
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+Header: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+This part is Base64 encoded. When decoded, it represents the header JSON data.
+
+Payload: eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ
+This part is also Base64 encoded. When decoded, it represents the payload JSON data.
+
+Signature: SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+This part is not Base64 encoded. It represents the signature, which is a hash generated from the concatenated and encoded header and payload using a cryptographic algorithm and a secret key.
+
+To extract the actual header and payload JSON data, you would need to decode these parts using a Base64 decoder. The signature remains in its hashed form and does not require decoding.
+```
+
 ### JWT token, hashing, #just_hash_code, #token_data, #secret
 ```
 A JWT (JSON Web Token) consists of three parts separated by dots: header, payload, and signature. Here's a breakdown of each part:
