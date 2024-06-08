@@ -10,12 +10,13 @@ Used for a broader range of security and integrity purposes, including data inte
 Generated using cryptographic hash functions, offering stronger guarantees of data integrity and security.
 Possess cryptographic properties such as collision resistance and the avalanche effect, making them suitable for sensitive applications where data integrity and security are paramount.
 
-Hashing:
+Hashing (same as hash codes, just more info):
 One-way process that converts input data into a fixed-size hash value using a hash function.
 The output of a hash function is typically a fixed size, regardless of the size of the input data.
 Cannot be reversed to obtain the original input data.
 Designed for data integrity verification, password hashing, and digital signatures.
 Examples of hashing algorithms include SHA-256, SHA-512, MD5 (Message Digest Algorithm 5), and bcrypt.
+
 Base64:
 Used for encoding binary data into printable ASCII characters.
 Converts binary data into a format that is safe for transmission over text-based protocols or for storage in text-based formats like XML or JSON.
