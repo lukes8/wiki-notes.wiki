@@ -1,3 +1,47 @@
+### Bob's Story: Placing an Order in an E-commerce System, Axon server, CQRS, event sourcing, event store database
+```
+
+Bob Places an Order:
+
+Bob visits the e-commerce website, selects products, and proceeds to checkout.
+This action triggers a request to the backend to create an order.
+Controller Receives the Request:
+
+The Spring Boot controller receives the HTTP request to create the order.
+It delegates the operation to the service layer.
+Service Layer Orchestrates the Operation:
+
+The service layer coordinates the order creation process.
+It sends a command to the Command Gateway to create the order.
+Command Gateway Routes the Command:
+
+The Command Gateway receives the command and routes it to the appropriate aggregate.
+Aggregate Processes the Command:
+
+The aggregate, representing the Order, handles the CreateOrderCommand.
+It applies the OrderCreatedEvent, which encapsulates the order creation.
+Event Sourcing and State Update:
+
+The @EventSourcingHandler within the aggregate is invoked.
+It updates the state of the Order aggregate based on the OrderCreatedEvent.
+This ensures that the aggregate's state reflects the newly created order.
+Persistence of the Event:
+
+The event, representing the order creation, is persisted to the event store (e.g., Axon Server).
+This event is stored as part of the event log, maintaining a history of state changes.
+Order Placed Successfully:
+
+Bob receives a response indicating that the order has been placed successfully.
+Concepts Recap:
+Controller: Receives HTTP requests and delegates operations to the service layer.
+Service Layer: Orchestrates business operations, interacts with aggregates, and sends commands via the Command Gateway.
+Command Gateway: Routes commands to the appropriate aggregate instances.
+Aggregate: Represents a domain concept (e.g., Order) and handles commands, applies events, and updates state.
+Command: Represents an action or intention to change the state of the system.
+Event: Represents a state change in the system and is persisted to the event store.
+Event Sourcing: Captures state changes as a sequence of events and ensures consistency and reconstruction of the aggregate's state.
+```
+
 ### Axon server, DDD Domain driven design, aggregate with command handlers, event sourcing
 ```
 why the event sourcing handler (e.g., on(OrderCreatedEvent event)) is invoked to update the aggregate's state? Is it because this handler ensures what kind of data will be persisted to event store? This is not only to update aggregate itself but it also does the event sourcing into axon database itself right? Here is the method 
