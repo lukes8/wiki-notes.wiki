@@ -1,5 +1,8 @@
 ### Bob's Story: Placing an Order in an E-commerce System, Axon server, CQRS, event sourcing, event store database
 ```
+#simple_steps #ddd #commands
+Placing an order within Domain driven design DDD works in this order:
+controller - service - axon gateway command - command handler in aggregate - validation - create event from command - dispatch event - event sourcing handler is triggered - update aggregator domain state - add event to event store 
 
 Bob Places an Order:
 
