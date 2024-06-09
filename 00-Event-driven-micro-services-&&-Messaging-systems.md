@@ -1,4 +1,38 @@
-### Bob story
+### Axon server, DDD Domain driven design, aggregate with command handlers, event sourcing
+```
+why the event sourcing handler (e.g., on(OrderCreatedEvent event)) is invoked to update the aggregate's state? Is it because this handler ensures what kind of data will be persisted to event store? This is not only to update aggregate itself but it also does the event sourcing into axon database itself right? Here is the method 
+ @EventSourcingHandler
+    public void on(OrderCreatedEvent event) {
+        this.orderId = event.getOrderId();
+        this.customerId = event.getCustomerId();
+        this.orderLines = new ArrayList<>();
+        this.orderStatus = OrderStatus.CREATED;
+    }
+ChatGPT
+Yes, you're correct. The @EventSourcingHandler annotated method, such as on(OrderCreatedEvent event), serves multiple purposes, including updating the aggregate's state and persisting the event to the event store. Let's break down its roles:
+
+Updating the Aggregate's State:
+
+The primary role of the @EventSourcingHandler method is to update the state of the aggregate based on the event data. In your example, the on(OrderCreatedEvent event) method updates the orderId, customerId, orderLines, and orderStatus fields of the aggregate.
+This ensures that the aggregate reflects the latest state changes captured by the event.
+Event Sourcing (Persistence):
+
+Additionally, the @EventSourcingHandler method is responsible for persisting the event data to the event store.
+By updating the aggregate's state and then persisting the event, the Axon Framework effectively achieves event sourcing. The event store maintains a historical log of all events that have occurred, allowing the state of the aggregate to be reconstructed by replaying these events.
+So, in essence, the @EventSourcingHandler method handles both the updating of the aggregate's state and the persistence of event data, making it a crucial component in the event sourcing mechanism provided by Axon Framework.
+
+Your provided method:
+
+@EventSourcingHandler
+public void on(OrderCreatedEvent event) {
+    this.orderId = event.getOrderId();
+    this.customerId = event.getCustomerId();
+    this.orderLines = new ArrayList<>();
+    this.orderStatus = OrderStatus.CREATED;
+}
+```
+
+### Bob story with ERP, CQRS, event driven architecture
 ```
 Bob's Story: Implementing a New User Registration and Auditing in a Spring Microservices ERP System
 Background
