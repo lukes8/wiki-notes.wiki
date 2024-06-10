@@ -1,3 +1,52 @@
+### Bob's Story: Placign an Order in e commenrce, using snapshots, replay event sourcing, flashback as analogy
+```
+so snapshot is not only point in time or event store history but it is also storage of events right? Then aggregate can use it to replay some events from this snapshot storage?
+
+gpt:
+Yes, you're correct! While snapshots capture a point in time or event history, they also store the state of the aggregate at that particular point. This means that snapshots not only serve as markers in the event stream but also contain the necessary data to reconstruct the aggregate's state up to that point.
+
+When you need to replay events from a snapshot, you start from the snapshot itself and then apply only the events that occurred after that point. This allows you to efficiently reconstruct the aggregate's state without having to replay all events from the beginning.
+
+In essence, snapshots act as a form of optimization by providing a starting point for event replay, reducing the computational overhead and improving the performance of event-sourced systems. 
+They capture the state of the aggregate at specific intervals, allowing you to efficiently navigate and manipulate the aggregate's history as needed.
+
+Story with Bob
+--------------
+Bob's Story: Using Snapshots
+Bob's Order History:
+
+Bob has been placing orders on the e-commerce platform, resulting in a series of events being recorded in the event store.
+Snapshot Interval:
+
+The system is configured to take snapshots at regular intervals, say every 500 events, to capture the state of aggregates.
+Efficient Navigation:
+
+When Bob wants to review his order history or make changes to past orders, the system can efficiently navigate through the aggregate's history using snapshots.
+Snapshot Creation:
+
+At the 500th event, a snapshot is taken, capturing the state of the aggregate at that point.
+Optimized Replay:
+
+When Bob requests to view his orders up to the 300th order, the system starts from the most recent snapshot (500th event) prior to the 300th order.
+Event Reapplication:
+
+The system replays only the events that occurred between the snapshot (500th event) and the 300th order, efficiently reconstructing the aggregate's state.
+Performance Benefits:
+
+Snapshots optimize performance by reducing the computational overhead of event replay, making it more efficient and scalable.
+Storage Efficiency:
+
+Snapshots help manage storage resources by capturing the aggregate's state at intervals, rather than storing every event individually.
+Key Points about Snapshots:
+Efficient Navigation: Snapshots allow for efficient navigation and manipulation of the aggregate's history, enabling queries and operations on past states.
+Optimized Replay: By starting from snapshots, the system can replay only the events necessary to reconstruct the desired state, reducing computational overhead.
+Performance Benefits: Snapshots improve performance and scalability by optimizing event replay and resource utilization.
+Storage Efficiency: Snapshots help manage storage resources by capturing the aggregate's state at intervals, balancing storage costs with performance considerations.
+In summary, snapshots provide a mechanism for efficiently managing and navigating the aggregate's history within event-sourced systems, offering performance benefits and storage efficiency while enabling queries and operations on past states.
+
+
+```
+
 ### Bob's Story: Placing an Order in an E-commerce System, Axon server, CQRS, event sourcing, event store database
 ```
 #simple_steps #ddd #commands
