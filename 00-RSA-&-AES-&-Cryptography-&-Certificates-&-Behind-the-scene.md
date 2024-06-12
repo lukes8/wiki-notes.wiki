@@ -1,3 +1,59 @@
+### Fine-grained security level method, preauthorize, roles, authorities, global auth and authorization
+```
+Bob Controller with Combined Role and Authority Access
+
+@RestController
+@RequestMapping("/bob")
+public class BobController {
+
+    // Endpoints accessible based on roles
+    @PreAuthorize("hasRole('ROLE_USER')")
+    @GetMapping("/role/user/data")
+    public ResponseEntity<String> getUserRoleData() {
+        return ResponseEntity.ok("Data accessible by users with ROLE_USER");
+    }
+
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    @GetMapping("/role/admin/data")
+    public ResponseEntity<String> getAdminRoleData() {
+        return ResponseEntity.ok("Data accessible by users with ROLE_ADMIN");
+    }
+
+    // Endpoints accessible based on authorities
+    @PreAuthorize("hasAuthority('READ_PRIVILEGE')")
+    @GetMapping("/authority/user/data")
+    public ResponseEntity<String> getUserAuthorityData() {
+        return ResponseEntity.ok("Data accessible by users with READ_PRIVILEGE");
+    }
+
+    @PreAuthorize("hasAuthority('WRITE_PRIVILEGE')")
+    @GetMapping("/authority/admin/data")
+    public ResponseEntity<String> getAdminAuthorityData() {
+        return ResponseEntity.ok("Data accessible by users with WRITE_PRIVILEGE");
+    }
+
+    // Endpoints accessible based on both role and authority
+    @PreAuthorize("hasRole('ROLE_USER') and hasAuthority('READ_PRIVILEGE')")
+    @GetMapping("/role-and-authority/user/data")
+    public ResponseEntity<String> getUserRoleAndAuthorityData() {
+        return ResponseEntity.ok("Data accessible by users with ROLE_USER and READ_PRIVILEGE");
+    }
+
+    @PreAuthorize("hasRole('ROLE_ADMIN') and hasAuthority('WRITE_PRIVILEGE')")
+    @GetMapping("/role-and-authority/admin/data")
+    public ResponseEntity<String> getAdminRoleAndAuthorityData() {
+        return ResponseEntity.ok("Data accessible by users with ROLE_ADMIN and WRITE_PRIVILEGE");
+    }
+
+    // Public endpoint accessible by everyone
+    @PermitAll
+    @GetMapping("/public/data")
+    public ResponseEntity<String> getPublicData() {
+        return ResponseEntity.ok("Public data accessible by everyone");
+    }
+}
+```
+
 ### How JWT token looks like, base64, #signature
 ```
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
