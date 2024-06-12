@@ -1,3 +1,27 @@
+### JWT, www.jwt.io
+```
+This is sample of token - authorities -> json array with json objects
+
+Json token:
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyLCJhdXRob3JpdGllcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9LHsiYXV0aG9yaXR5IjoiUkVBRCJ9LHsiYXV0aG9yaXR5IjoiQ1JFQVRFIn0seyJhdXRob3JpdHkiOiJERUxFVEUifV19.1mKIuxF7mx83qH3vtYGhglVtOZFByUi4GjY2131nYwY
+
+https://jwt.io/
+
+Output:
+{
+  "sub": "1234567890",
+  "name": "John Doe",
+  "iat": 1516239022,
+  "authorities": [
+  {"authority": "ROLE_ADMIN"},
+  {"authority": "READ"},
+  {"authority": "CREATE"},
+  {"authority": "DELETE"}
+  ]
+}
+
+```
+
 ### Api gateway, centralized global security, proxy
 ```
 so we can talk about it like microservices are behind the proxy or behind the firewall right? This is common situation in most of companies who wants their staff cannot visit behind proxy to internet. As proxy serves as a way to protect their private network from outside world. The same case we can use in case of Agatha down. Microservices are behind the proxy and still protected even we dont have implemented security rules directly in them.
