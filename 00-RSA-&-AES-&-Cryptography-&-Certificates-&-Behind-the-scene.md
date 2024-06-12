@@ -1,3 +1,14 @@
+### Api gateway, centralized global security, proxy
+```
+so we can talk about it like microservices are behind the proxy or behind the firewall right? This is common situation in most of companies who wants their staff cannot visit behind proxy to internet. As proxy serves as a way to protect their private network from outside world. The same case we can use in case of Agatha down. Microservices are behind the proxy and still protected even we dont have implemented security rules directly in them.
+ChatGPT
+Exactly! That's a great analogy. Just like how companies often use proxies or firewalls to protect their internal networks from unauthorized access from the internet, microservices can be similarly protected behind a proxy, in this case, the API Gateway (Agatha).
+
+Even if the API Gateway is down for some reason, the microservices remain protected behind the proxy, ensuring that they are not directly exposed to the internet and unauthorized access is prevented by network security measures such as firewalls.
+
+This architecture provides an additional layer of security and isolation for the microservices, allowing organizations to enforce security policies, monitor traffic, and control access to their services effectively. It also ensures that even if the central security component (Agatha) experiences downtime, the underlying microservices remain shielded from external threats.
+```
+
 ### Fine-grained security level method, preauthorize, roles, authorities, global auth and authorization
 ```
 Bob Controller with Combined Role and Authority Access
