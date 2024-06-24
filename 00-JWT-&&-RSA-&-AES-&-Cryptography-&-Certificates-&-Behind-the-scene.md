@@ -199,6 +199,46 @@ In summary, Polly verifies Bob's certificate by confirming that the digital sign
 ```
 
 
+### OpenVPN, SSL / TSL story Bob client and Polly as OpenVPN server, handshake and communication in foreign language in cyphers 
+```
+so passing certificates is just first step we can say. This is pre-condition for next step which is authentication itself. This is like first step is handshake in some insecure collectiv of people and then second step is like secure communication via custom foreign cypher language to ensure that only they two Bob and Polly can understand each other. And noone else. The second step is used to signed or unsigned messages with keys (private/public). The communication is basically secured via RSA and AES so it is secure. But we need also ensure authenticity of both users as Bob want to be sure that he talks with Polly. But without second step it can be whatever passed certificate of Bob. It can be somebody who pretend to be Bob.
+
+ChatGPT
+Yes, you've articulated the process and importance of SSL/TLS (or any PKI-based system) quite well:
+
+Certificate Exchange as a Precondition:
+
+The initial exchange of certificates (client.crt from Bob and server.crt from Polly) is indeed the first step in establishing a secure connection.
+This step ensures that both parties have the necessary public keys to establish a secure channel and verify identities.
+Authentication and Secure Communication:
+
+After the certificates are exchanged, the SSL/TLS handshake proceeds to authentication and negotiation of encryption parameters (like RSA and AES).
+Authentication verifies the identities of both Bob and Polly:
+Bob proves his identity by signing data with his private key (client.key).
+Polly verifies Bob's identity using his certificate (client.crt), which includes Bob's public key and a signature from a trusted CA.
+Ensuring Authenticity and Integrity:
+
+Authenticity is crucial to prevent impersonation. The exchange of signed messages and verification of certificates ensure that only legitimate parties can participate in secure communication.
+Integrity is maintained through digital signatures, ensuring that messages cannot be altered without detection.
+Encryption Mechanisms (RSA and AES):
+
+RSA is used during the SSL/TLS handshake for key exchange and digital signatures, leveraging asymmetric cryptography.
+AES (or other symmetric encryption algorithms) are used for efficient encryption of data during the secure session, ensuring confidentiality.
+Importance of the Second Step (Authentication):
+
+Without proper authentication (verifying the digital signatures and certificates), there's a risk of a man-in-the-middle attack or unauthorized access.
+Bob needs assurance that he is communicating securely with Polly and not an impostor.
+Analogy to Handshake and Secure Communication:
+Handshake Analogy:
+
+The initial exchange of certificates is akin to an introduction or handshake in an insecure group.
+It establishes identities and prepares for secure communication.
+Secure Communication Analogy:
+
+After the handshake, secure communication is like speaking in a foreign ciphered language (AES) that only Bob and Polly understand.
+This ensures that their conversation remains confidential and secure from eavesdroppers.
+In summary, SSL/TLS ensures both authentication (via certificates and digital signatures) and secure communication (via encryption), providing Bob and Polly with a trusted and confidential means to communicate over potentially insecure networks.
+```
 
 
 
