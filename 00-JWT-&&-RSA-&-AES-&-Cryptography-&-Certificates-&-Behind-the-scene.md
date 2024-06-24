@@ -240,5 +240,49 @@ This ensures that their conversation remains confidential and secure from eavesd
 In summary, SSL/TLS ensures both authentication (via certificates and digital signatures) and secure communication (via encryption), providing Bob and Polly with a trusted and confidential means to communicate over potentially insecure networks.
 ```
 
+### OpenVPN, ovpn file, typical settings, configuration, image
+```
+OpenVPN - it is like access to organization network where we can access normally via secure channel or tunnel via SSL/TLS certificates
+
+the company-config.ovpn file typically contains:
+ca ca.crt
+cert bob.crt
+key bob.key
 
 
+```
+
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/dd4443b4-420b-4edc-ae2a-317534dce06f)
+
+### What is bob.key, ca.crt and bob.crt
+```
+ca.crt -> this is certificate of CA simply saying cert of certificate authority that issued our certificates (lets say Bob and Pollys certs)
+bob.crt -> this is Bobs client certificate that is used to pass info to second side (Polly or openVPN). This info then Polly can use to communicate with Bob in secure channel. Polly can simply verifies (via Bobs public key) that data was really signed by Bob (via Bobs private key). And vice versa.
+bob.key -> this is private key of Bob that is used to sign data over SSL TLS communication channel
+
+First step - pass certificate with info and sign verification over CA authority
+Second step - RSA/AES communication with sign authentication which involves signature check
+```
+
+### How private key and x.509 certificate looks like
+```
+Encrypted via password
+-----BEGIN ENCRYPTED PRIVATE KEY-----
+random nbr
+-----END ENCRYPTED PRIVATE KEY-----
+
+This means that private key is encrypted by password and hence before SSL handshake we need to provide password to properly pass certificate data to second side.
+
+
+
+Not encrypted - this is encoded form of certificate that has also text form that is not transmitted over network - just for our eyes
+-----BEGIN CERTIFICATE-----
+random nbr
+-----END CERTIFICATE-----
+
+
+The structure of an X.509 v3 [digital certificate](https://en.wikipedia.org/wiki/Digital_certificate) is as follows:
+
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/dcc48319-30ce-4d76-a73a-c306297c2e45)
+
+```
