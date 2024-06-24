@@ -252,7 +252,8 @@ key bob.key
 
 ```
 
-![image](https://github.com/lukes8/wiki-notes/assets/31177897/dd4443b4-420b-4edc-ae2a-317534dce06f)
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/d629bf40-bf8c-4287-a481-ee649737270e)
+
 
 ### What is bob.key, ca.crt and bob.crt
 ```
@@ -283,6 +284,5 @@ random nbr
 
 The structure of an X.509 v3 [digital certificate](https://en.wikipedia.org/wiki/Digital_certificate) is as follows:
 
-![image](https://github.com/lukes8/wiki-notes/assets/31177897/dcc48319-30ce-4d76-a73a-c306297c2e45)
-
 ```
+![image](https://github.com/lukes8/wiki-notes/assets/31177897/dcc48319-30ce-4d76-a73a-c306297c2e45)
