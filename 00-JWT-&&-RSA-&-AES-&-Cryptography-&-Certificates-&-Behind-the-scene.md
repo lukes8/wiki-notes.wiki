@@ -201,7 +201,12 @@ In summary, Polly verifies Bob's certificate by confirming that the digital sign
 
 ### OpenVPN, SSL / TSL story Bob client and Polly as OpenVPN server, handshake and communication in foreign language in cyphers 
 ```
-so passing certificates is just first step we can say. This is pre-condition for next step which is authentication itself. This is like first step is handshake in some insecure collectiv of people and then second step is like secure communication via custom foreign cypher language to ensure that only they two Bob and Polly can understand each other. And noone else. The second step is used to signed or unsigned messages with keys (private/public). The communication is basically secured via RSA and AES so it is secure. But we need also ensure authenticity of both users as Bob want to be sure that he talks with Polly. But without second step it can be whatever passed certificate of Bob. It can be somebody who pretend to be Bob.
+so passing certificates is just first step we can say. This is pre-condition for next step which is authentication itself. 
+This is like first step is handshake in some insecure collectiv of people and then second step is 
+like secure communication via custom foreign cypher language to ensure that only they two Bob and Polly can understand each other. 
+And noone else. The second step is used to signed or unsigned messages with keys (private/public). The communication is basically secured via RSA and AES so it is secure. 
+But we need also ensure authenticity of both users as Bob want to be sure that he talks with Polly. But without second step it can be whatever passed certificate of Bob. 
+It can be somebody who pretend to be Bob.
 
 ChatGPT
 Yes, you've articulated the process and importance of SSL/TLS (or any PKI-based system) quite well:
