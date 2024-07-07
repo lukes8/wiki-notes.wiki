@@ -1,3 +1,14 @@
+### How to optimaze imports in VS code by saving file
+```
+You can also enable Organize Imports to run automatically when you save the file:
+Open your settings (Ctrl + , or Cmd + ,).
+
+Search for editor.codeActionsOnSave and place new row
+"editor.codeActionsOnSave": {
+    "source.organizeImports": true      //new row
+}
+```
+
 
 ### Great tools, icons, images, resources by Jonas, animations
 ```
