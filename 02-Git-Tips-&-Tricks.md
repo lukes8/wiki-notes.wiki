@@ -1,3 +1,19 @@
+### Git reset, normal, soft and risky hard
+```
+HEAD~ or HEAD^ or HEAD~1 means always the same story - parent of child.
+This means if Bob has two commits in branch A - B - HEAD then HEAD~ means that parent of our B child/commit is basically A.
+
+git diff HEAD~ ... we can show differences between our current HEAD (child) and HEAD~ (parent)
+git diff HEAD~2 ... or we can show diff between our HEAD and 2 parents behind
+
+git reset HEAD~ ... means just return back to parent commit which undo our HEAD to previous state / undo our last commit. It will keep in working area or staging area. So we dont need to worry about that
+git reset --soft HEAD~ ... similar like above case just with keeping files in staging area
+git reset --hard HEAD~ ... this is so risky, not recommended... it removes last Nth commits permanently so keep that in mind
+
+```
+
+
+
 ### Git rebase
 ![image](https://github.com/lukes8/wiki-notes/assets/31177897/a11b82b2-d716-4bf5-a6b6-b019485db432)
 
