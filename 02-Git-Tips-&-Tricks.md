@@ -1,3 +1,15 @@
+### checkout, detached HEAD state
+```
+git checkout origin/devel ... means that you checkout directly with origin remote devel branch which is risky - this can lead to detached HEAD as we detached our local HEAD to remote one. This is not secure way
+
+You can simply prevent or switched from detached HEAD with this command
+git checkout -b <your_local_devel_or_different_name_for_branch>
+
+Finally to keep things simple with one command, with this we can simply checkout remote branch and create local copy and switch on it in secure way
+git checkout -b devel origin/devel
+```
+
+
 ### Git reset, normal, soft and risky hard
 ```
 HEAD~ or HEAD^ or HEAD~1 means always the same story - parent of child.
