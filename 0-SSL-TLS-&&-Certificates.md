@@ -1,5 +1,50 @@
+# Understanding certificate hierarchy, certificate Chain for `https://ewp.auth.gr/`
 
-## Keystore vs. Truststore - Table Format
+## 1. Certificate Chain Explanation
+For the URL **`https://ewp.auth.gr/`**, the certificate hierarchy is:
+
+1. **Aristotle University of Thessaloniki** → **End-Entity (Leaf) Certificate**  
+   - This is the **actual certificate** used by `ewp.auth.gr` to encrypt traffic.  
+   - It is signed by **HARICA Institutional TLS RSA 2**.  
+
+2. **HARICA Institutional TLS RSA 2** → **Intermediate Certificate**  
+   - This acts as a bridge between the website's certificate and the root.  
+   - It is signed by **HARICA TLS RSA Root CA 2021**.  
+
+3. **HARICA TLS RSA Root CA 2021** → **Root Certificate**  
+   - This is a **trusted CA certificate**, included in trusted **truststores** (like Java, browsers, OS).  
+   - It is signed by **Hellenic Academic and Research Institutions RootCA 2015**.  
+
+4. **Hellenic Academic and Research Institutions RootCA 2015** → **Root Certificate**  
+   - This is the **final trust anchor**.  
+   - This certificate is self-signed and included in many truststores.  
+
+---
+
+## 2. Understanding Certificate Hierarchy
+🔗 **How the chain works**:
+- The **browser/server receives** the "Aristotle University of Thessaloniki" certificate.
+- It checks who signed it → **HARICA Institutional TLS RSA 2**.
+- It then checks who signed **HARICA Institutional TLS RSA 2** → **HARICA TLS RSA Root CA 2021**.
+- Finally, it checks the **Root CA**, which is included in **trusted truststores** (e.g., OS, Java, browser).
+
+🌱 **The root certificate is the ultimate source of trust**. Since it's pre-installed in truststores, all lower-level certificates in the chain are automatically trusted.
+
+---
+
+## 3. How to View This Chain?
+### **Browser Method**
+- **Chrome**: 🔍 Click the **lock icon** in the address bar → "Certificate" → "Certification Path".
+- **Firefox**: 🔍 Click the **lock icon** → "Connection Secure" → "More Information" → "View Certificate".
+
+### **Command-Line Method**
+Run this in Linux/macOS to see the certificate chain:
+```sh
+echo | openssl s_client -connect ewp.auth.gr:443 -showcerts
+```
+
+
+# Keystore vs. Truststore - Table Format
 
 | Feature       | Keystore                                   | Truststore                                |
 |--------------|---------------------------------|--------------------------------|
